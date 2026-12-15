@@ -2015,33 +2015,18 @@ textarea.form-control {
     transition-delay: 90ms;
   }
 }
-.offset:focus-within .offset__link, .offset:active .offset__link {
+.offset:has(.offset__link:focus-visible) .offset__link, .offset:active .offset__link {
   background-color: var(--cherry);
   transition-delay: 0s;
 }
-.offset:focus-within .offset__art, .offset:active .offset__art {
+.offset:has(.offset__link:focus-visible) .offset__art, .offset:active .offset__art {
   border-top-left-radius: 14px;
   transform: translate(var(--home-card-padding, 20px), 19%);
 }
-.offset:focus-within .offset__title, .offset:active .offset__title {
+.offset:has(.offset__link:focus-visible) .offset__title, .offset:active .offset__title {
   opacity: 1;
   transform: none;
   transition-delay: 90ms;
-}
-@media (hover: none), (pointer: coarse) {
-  .offset .offset__link {
-    background-color: var(--cherry);
-    transition-delay: 0s;
-  }
-  .offset .offset__art {
-    border-top-left-radius: 14px;
-    transform: translate(var(--home-card-padding, 20px), 19%);
-  }
-  .offset .offset__title {
-    opacity: 1;
-    transform: none;
-    transition-delay: 90ms;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .offset .offset__link,

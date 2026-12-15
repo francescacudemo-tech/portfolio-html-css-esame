@@ -11,7 +11,7 @@
 //  - sopra si scopre il fondo Cherry; il titolo è Matcha
 //  - il nome del progetto compare in alto a sinistra (+90ms)
 // Al mouse out tutto torna fluido nella posizione iniziale.
-// Touch: lo stato aperto rende leggibile il titolo prima del tap.
+// Touch: copertina intera a riposo e apertura del progetto al primo tap.
 // Movimento ridotto: stessi stati, senza transizioni.
 // ============================================================
 @use 'variables' as *;
@@ -135,12 +135,8 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
     &:hover { @include offset-open; }
   }
 
-  &:focus-within,
+  &:has(.offset__link:focus-visible),
   &:active { @include offset-open; }
-
-  @media (hover: none), (pointer: coarse) {
-    @include offset-open;
-  }
 
   // Movimento ridotto: stessi stati, senza animazione
   @media (prefers-reduced-motion: reduce) {
