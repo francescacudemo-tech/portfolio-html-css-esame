@@ -54,7 +54,7 @@
 
   @media (min-width: $bp-md) {
     --about-section-gap: clamp(#{$space-7}, 9vw, 7.5rem);
-    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - #{$mini-bento-bar-height});
+    padding-block-start: max(0px, calc(clamp(5rem, 9vw, 7.5rem) - #{$mini-bento-bar-height} - var(--nav-extra, 0px)));
   }
 
   h1,

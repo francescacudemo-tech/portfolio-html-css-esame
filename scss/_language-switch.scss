@@ -1,10 +1,10 @@
 @use 'variables' as *;
 
 @media (pointer: coarse) {
-  :root:not(:has(body.home)) {
+  :root {
     --portfolio-nav-top: max(12px, calc(env(safe-area-inset-top) + 10px));
     --portfolio-nav-bottom: 12px;
-    scroll-padding-block-start: max(6rem, calc(var(--portfolio-nav-top) + 44px + var(--portfolio-nav-bottom) + 12px));
+    scroll-padding-block-start: max(6rem, calc(var(--portfolio-nav-top) + 44px + 24px));
 
     @media (orientation: landscape) {
       --portfolio-nav-top: calc(env(safe-area-inset-top) + 8px);

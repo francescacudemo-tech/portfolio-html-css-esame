@@ -111,7 +111,7 @@ body.case-study {
 // ---------- Copertina ----------
 .cs-hero {
   @include cs-col;
-  padding-top: calc(clamp(80px, 8.4vw, 120px) - #{$mini-bento-bar-height});
+  padding-top: max(0px, calc(clamp(80px, 8.4vw, 120px) - #{$mini-bento-bar-height} - var(--nav-extra, 0px)));
 }
 
 .cs-eyebrow {

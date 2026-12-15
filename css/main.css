@@ -2375,7 +2375,7 @@ body.case-study .skip-link {
 .cs-hero {
   width: var(--cs-column-width);
   margin-inline: auto;
-  padding-top: calc(clamp(80px, 8.4vw, 120px) - 68px);
+  padding-top: max(0px, clamp(80px, 8.4vw, 120px) - 68px - var(--nav-extra, 0px));
 }
 
 .cs-eyebrow {
@@ -3412,7 +3412,7 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
 @media (min-width: 768px) {
   .about-stories {
     --about-section-gap: clamp(6rem, 9vw, 7.5rem);
-    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - 68px);
+    padding-block-start: max(0px, clamp(5rem, 9vw, 7.5rem) - 68px - var(--nav-extra, 0px));
   }
 }
 .about-stories h1,
@@ -3642,14 +3642,14 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
 }
 
 @media (pointer: coarse) {
-  :root:not(:has(body.home)) {
+  :root {
     --portfolio-nav-top: max(12px, calc(env(safe-area-inset-top) + 10px));
     --portfolio-nav-bottom: 12px;
-    scroll-padding-block-start: max(6rem, var(--portfolio-nav-top) + 44px + var(--portfolio-nav-bottom) + 12px);
+    scroll-padding-block-start: max(6rem, var(--portfolio-nav-top) + 44px + 24px);
   }
 }
 @media (pointer: coarse) and (orientation: landscape) {
-  :root:not(:has(body.home)) {
+  :root {
     --portfolio-nav-top: calc(env(safe-area-inset-top) + 8px);
     --portfolio-nav-bottom: 8px;
   }

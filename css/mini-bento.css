@@ -10,22 +10,7 @@ html:has(.mini-bento__viewport:popover-open) body > :not(.mini-bento, .language-
 .home .mini-bento {
   background: var(--home-bg);
 }
-@media (min-width: 810px) and (min-height: 640px) {
-  .home .mini-bento:not(:has(:popover-open)) {
-    display: none;
-  }
-  .home .mini-bento {
-    position: fixed;
-    min-height: 0;
-    background: transparent;
-  }
-}
 
-@media not all and (min-width: 810px) and (min-height: 640px) {
-  .home .mini-bento {
-    --menu-top: max(12px, calc(env(safe-area-inset-top) + 10px));
-  }
-}
 .mini-bento {
   --menu-surface: var(--porcelain);
   --menu-neutral: #ffffff;
@@ -39,7 +24,7 @@ html:has(.mini-bento__viewport:popover-open) body > :not(.mini-bento, .language-
   position: sticky;
   z-index: 100;
   top: 0;
-  min-height: calc(var(--menu-top) + var(--menu-button-height) + var(--portfolio-nav-bottom, 0px));
+  min-height: var(--nav-height);
   background: var(--cs-bg, var(--surface));
   color: var(--cherry);
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -500,7 +485,13 @@ html:has(.mini-bento__viewport:popover-open) body > :not(.mini-bento, .language-
   }
 }
 
+:root {
+  --nav-gap: 24px;
+}
+
 body {
+  --nav-extra: calc(var(--nav-gap) - var(--portfolio-nav-bottom, 0px));
+  --nav-height: calc(var(--portfolio-nav-top, 24px) + 44px + var(--portfolio-nav-bottom, 0px) + var(--nav-extra));
   --menu-button-width: 72px;
   --nav-edge: max(calc((100% - var(--nav-width)) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
 }
@@ -522,35 +513,24 @@ body {
     padding-inline: 8px;
   }
 }
-.home {
-  --portfolio-nav-top: max(12px, env(safe-area-inset-top) + 10px);
+.home-grid {
+  padding-top: max(0px, 24px - var(--nav-extra) - var(--portfolio-nav-bottom, 0px));
 }
 @media (min-width: 810px) and (min-height: 640px) {
-  .home {
-    --portfolio-nav-top: max(24px, env(safe-area-inset-top) + 10px);
-    --home-header-height: calc(var(--portfolio-nav-top) + 44px);
-  }
-  .home .mini-bento {
-    position: sticky;
-    min-height: var(--home-header-height);
-    background: var(--home-bg);
-  }
-  .home .mini-bento:not(:has(:popover-open)) {
-    display: block;
-  }
-  .home .home-grid {
-    height: calc(100vh - var(--home-header-height));
-    height: calc(100dvh - var(--home-header-height));
+  .home-grid {
+    height: calc(100vh - var(--nav-height));
+    height: calc(100dvh - var(--nav-height));
   }
 }
 
 @media screen and (max-width: 767px), screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
   html {
     --trigger-bottom: calc(24px + env(safe-area-inset-bottom));
-    --nav-space: calc(var(--trigger-bottom) + 44px + 12px);
+    --nav-space: calc(var(--trigger-bottom) + 44px + var(--nav-gap));
     overflow: hidden;
   }
   body {
+    --nav-extra: 0px;
     height: calc(100dvh - var(--nav-space));
     overflow-y: auto;
     scroll-padding-block: calc(var(--portfolio-nav-top, 24px) + 56px) 12px;

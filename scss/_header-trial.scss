@@ -11,7 +11,12 @@
     }
   }
 
+  :root { --nav-gap: 24px; }
+
   body {
+    // Solo lo spazio mancante viene sottratto al padding iniziale delle pagine.
+    --nav-extra: calc(var(--nav-gap) - var(--portfolio-nav-bottom, 0px));
+    --nav-height: calc(var(--portfolio-nav-top, 24px) + 44px + var(--portfolio-nav-bottom, 0px) + var(--nav-extra));
     --menu-button-width: 72px;
     --nav-edge: max(calc((100% - var(--nav-width)) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
   }
@@ -31,25 +36,12 @@
     .mini-bento__projects { padding-inline: 8px; }
   }
 
-  .home {
-    --portfolio-nav-top: max(12px, env(safe-area-inset-top) + 10px);
+  .home-grid {
+    padding-top: max(0px, #{$home-gap} - var(--nav-extra) - var(--portfolio-nav-bottom, 0px));
 
     @media #{$home-bento} {
-      --portfolio-nav-top: max(24px, env(safe-area-inset-top) + 10px);
-      --home-header-height: calc(var(--portfolio-nav-top) + 44px);
-
-      .mini-bento {
-        position: sticky;
-        min-height: var(--home-header-height);
-        background: var(--home-bg);
-
-        &:not(:has(:popover-open)) { display: block; }
-      }
-
-      .home-grid {
-        height: calc(100vh - var(--home-header-height));
-        height: calc(100dvh - var(--home-header-height));
-      }
+      height: calc(100vh - var(--nav-height));
+      height: calc(100dvh - var(--nav-height));
     }
   }
 }

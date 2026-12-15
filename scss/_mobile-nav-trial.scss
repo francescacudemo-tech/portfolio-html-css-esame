@@ -6,11 +6,12 @@
          screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
     html {
       --trigger-bottom: calc(24px + env(safe-area-inset-bottom));
-      --nav-space: calc(var(--trigger-bottom) + 44px + 12px);
+      --nav-space: calc(var(--trigger-bottom) + 44px + var(--nav-gap));
       overflow: hidden;
     }
 
     body {
+      --nav-extra: 0px;
       height: calc(100dvh - var(--nav-space));
       overflow-y: auto;
       scroll-padding-block: calc(var(--portfolio-nav-top, 24px) + 56px) 12px;

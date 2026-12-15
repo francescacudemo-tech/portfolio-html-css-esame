@@ -13,23 +13,7 @@ html:has(.mini-bento__viewport:popover-open) {
   }
 }
 
-.home .mini-bento {
-  background: var(--home-bg);
-
-  @media #{$home-bento} {
-    // Durante una rotazione il menu già aperto deve restare richiudibile.
-    &:not(:has(:popover-open)) { display: none; }
-    position: fixed;
-    min-height: 0;
-    background: transparent;
-  }
-}
-
-@media #{$home-stacked} {
-  .home .mini-bento {
-    --menu-top: max(12px, calc(env(safe-area-inset-top) + 10px));
-  }
-}
+.home .mini-bento { background: var(--home-bg); }
 
 .mini-bento {
   --menu-surface: var(--porcelain);
@@ -44,7 +28,7 @@ html:has(.mini-bento__viewport:popover-open) {
   position: sticky;
   z-index: 100;
   top: 0;
-  min-height: calc(var(--menu-top) + var(--menu-button-height) + var(--portfolio-nav-bottom, 0px));
+  min-height: var(--nav-height);
   background: var(--cs-bg, var(--surface));
   color: var(--cherry);
   font-family: $font-display;
