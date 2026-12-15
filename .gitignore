@@ -1,0 +1,39 @@
+# File di sistema macOS
+.DS_Store
+
+# Cartelle di lavoro locali (non fanno parte del sito)
+_backup-prima-del-redesign/
+_anteprima-redesign/
+.claude/
+node_modules/
+_backup-prima-del-layout-griglia/
+
+# Originali privati. Le copie pubbliche approvate avranno nomi distinti.
+/assets/docs/Francesca-Cudemo-CV.pdf
+/assets/docs/Francesca-Cudemo-CV-EN.pdf
+/README copy.md
+
+# Immagine non utilizzata con identificativi personali Canva nei metadati.
+/assets/img/profile.jpg
+
+# Configurazioni private, chiavi e copie di lavoro
+.env
+.env.*
+.npmrc
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+credentials*.json
+client_secret*.json
+*.bak
+*.orig
+*~
+*.log
+.vscode/
+.idea/
+/assets/docs/*.pdf
+!/assets/docs/CV-pubblico-IT.pdf
+!/assets/docs/CV-pubblico-EN.pdf

@@ -1,0 +1,53 @@
+@use 'variables' as *;
+
+@media (pointer: coarse) {
+  :root:not(:has(body.home)) {
+    --portfolio-nav-top: max(12px, calc(env(safe-area-inset-top) + 10px));
+    --portfolio-nav-bottom: 12px;
+    scroll-padding-block-start: max(6rem, calc(var(--portfolio-nav-top) + 44px + var(--portfolio-nav-bottom) + 12px));
+
+    @media (orientation: landscape) {
+      --portfolio-nav-top: calc(env(safe-area-inset-top) + 8px);
+      --portfolio-nav-bottom: 8px;
+    }
+  }
+}
+
+.language-switch {
+  position: fixed;
+  inset-block-start: var(--portfolio-nav-top, 24px);
+  // Il centro dell’hamburger resta sempre al 50% della finestra.
+  inset-inline-start: calc(50% + var(--menu-button-width) / 2 + 12px);
+  z-index: 101;
+
+  > a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: var(--cherry);
+    font: 400 0.8125rem / 1 $font-sans;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (prefers-color-scheme: dark) {
+      background: #25252f;
+      color: var(--dusty-rose);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -5px;
+      border-radius: 50%;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover { background: var(--cherry); color: white; }
+    }
+
+    &:active { background: var(--cherry); color: white; }
+  }
+}

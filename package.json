@@ -1,0 +1,9 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "scripts": {
+    "sass": "sass --no-source-map scss/main.scss:css/main.css scss/mini-bento.scss:css/mini-bento.css",
+    "watch": "sass --watch --no-source-map scss/main.scss:css/main.css scss/mini-bento.scss:css/mini-bento.css"
+  },
+  "devDependencies": { "sass": "^1.80.0" }
+}

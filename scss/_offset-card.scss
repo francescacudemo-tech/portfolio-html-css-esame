@@ -1,0 +1,153 @@
+// ============================================================
+// Card dei case study (Buddhify Guide, Buddhify, Meditactive):
+// effetto "Offset", identico per le tre card e per i due temi.
+//
+// Default: la cover occupa tutta la card (full-bleed, object-fit:
+// cover, nessuna cornice né padding); nessun titolo visibile.
+// All'hover / focus da tastiera (650ms):
+//  - la cover scivola in diagonale in basso a destra
+//    (translate(20px, 19%)), resta ritagliata nella card
+//    e arrotonda l'angolo in alto a sinistra
+//  - sopra si scopre il fondo Cherry; il titolo è Matcha
+//  - il nome del progetto compare in alto a sinistra (+90ms)
+// Al mouse out tutto torna fluido nella posizione iniziale.
+// Touch: lo stato aperto rende leggibile il titolo prima del tap.
+// Movimento ridotto: stessi stati, senza transizioni.
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$offset-ease: cubic-bezier(0.22, 1, 0.36, 1);
+$offset-duration: 650ms;
+$offset-title-delay: 90ms;
+$offset-corner: 14px;            // angolo in alto a sinistra della cover all'hover
+
+@mixin offset-open {
+  .offset__link {
+    background-color: var(--cherry);
+    transition-delay: 0s;            // il fondo compare subito
+  }
+
+  .offset__art {
+    border-top-left-radius: $offset-corner;
+    transform: translate(var(--home-card-padding, #{$project-card-inset}), 19%);
+  }
+
+  .offset__title {
+    opacity: 1;
+    transform: none;
+    transition-delay: $offset-title-delay;
+  }
+}
+
+.offset {
+  position: relative;
+  border-radius: $project-card-radius;
+  background-color: transparent;
+
+  // Colonna unica: proporzione compatta (335 × 200)
+  @media #{$home-stacked} {
+    height: auto;
+    aspect-ratio: 335 / 200;
+  }
+
+  // Il link copre tutta la card: un solo tap apre il case study
+  &__link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;                // la cover resta ritagliata nella card
+    isolation: isolate;
+    container-type: size;            // cqw e cqh riferiti alla card
+    border-radius: inherit;
+    // A riposo niente fondo: lungo la curva degli angoli non affiora
+    // un filo di Cherry sotto la cover. In chiusura sparisce solo
+    // dopo che la cover è tornata al suo posto.
+    background-color: transparent;
+    transition: background-color 0s $offset-duration;
+    color: var(--matcha);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover {
+      color: var(--matcha);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cherry);
+      outline-offset: 4px;
+
+      @media (prefers-color-scheme: dark) {
+        outline-color: var(--matcha);  // su fondo scuro serve un colore chiaro
+      }
+    }
+  }
+
+  // ---------- Cover ----------
+  &__art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 0;
+    pointer-events: none;
+    transition:
+      transform $offset-duration $offset-ease,
+      border-radius $offset-duration $offset-ease;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;             // riempie la card senza deformare
+      object-position: top center;   // interfacce: si vede la parte alta
+    }
+
+    &--center img {
+      object-position: center;       // mockup: soggetto al centro
+    }
+  }
+
+  // ---------- Titolo ----------
+  &__title {
+    position: absolute;
+    inset-inline-start: var(--home-card-padding, #{$project-card-inset});
+    inset-inline-end: var(--home-card-padding, 5%);
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 19%;                     // la fascia scoperta dalla cover
+    margin: 0;
+    color: var(--matcha);
+    @include project-card-title;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-35%);     // scende dall'alto
+    pointer-events: none;
+    transition:
+      opacity 400ms ease,
+      transform $offset-duration $offset-ease;
+  }
+
+  // ---------- Apertura ----------
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @include offset-open; }
+  }
+
+  &:focus-within,
+  &:active { @include offset-open; }
+
+  @media (hover: none), (pointer: coarse) {
+    @include offset-open;
+  }
+
+  // Movimento ridotto: stessi stati, senza animazione
+  @media (prefers-reduced-motion: reduce) {
+    .offset__link,
+    .offset__art,
+    .offset__title {
+      transition: none;
+    }
+  }
+}

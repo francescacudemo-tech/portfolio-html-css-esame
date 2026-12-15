@@ -1,0 +1,145 @@
+@use 'variables' as *;
+
+.reflection-accordion {
+  --accordion-motion: 320ms cubic-bezier(.22, 1, .36, 1);
+  --accordion-padding: clamp(14px, 2vw, 16px);
+  .cs-h2 {
+    margin-bottom: clamp(24px, 3vw, 32px);
+  }
+
+  .cs-h3 {
+    margin: 0 0 clamp(8px, 1.5vw, 15px);
+  }
+
+  &__group {
+    display: grid;
+    gap: 7px;
+
+    & + & {
+      margin-top: clamp(40px, 6vw, 64px);
+    }
+
+    &--rose { --accordion-open: var(--dusty-rose); }
+    &--matcha { --accordion-open: var(--matcha); }
+  }
+
+  &__item {
+    border-radius: 13px;
+    background-color: var(--cs-surface);
+    color: var(--cs-text);
+    transition: background-color var(--accordion-motion);
+
+    &[open] {
+      background-color: var(--accordion-open);
+      color: var(--cherry);
+    }
+
+    @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition:
+          block-size var(--accordion-motion),
+          opacity var(--accordion-motion),
+          content-visibility var(--accordion-motion) allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+  }
+
+  summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-block-size: 49px;
+    padding: 12px var(--accordion-padding);
+    border-radius: 13px;
+    list-style: none;
+    cursor: pointer;
+    font-size: clamp(16px, 2.2vw, 18px);
+    font-weight: 500;
+    line-height: 1.3;
+    transition: padding-bottom var(--accordion-motion);
+
+    &::-webkit-details-marker { display: none; }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        border: 1px solid currentColor;
+        border-radius: 10px;
+        pointer-events: none;
+      }
+    }
+  }
+
+  &__item[open] summary {
+    padding-bottom: 10px;
+  }
+
+  &__icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    transition: translate var(--accordion-motion);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 3px 4px auto;
+      width: 8px;
+      height: 8px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+      transition: transform var(--accordion-motion);
+    }
+  }
+
+  &__item[open] &__icon::before {
+    transform: translateY(3px) rotate(225deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    summary:hover .reflection-accordion__icon {
+      translate: 0 -1px;
+    }
+  }
+
+  &__item p {
+    margin: 0;
+    padding: 0 var(--accordion-padding) var(--accordion-padding);
+    color: var(--cs-ink);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary,
+    &__item,
+    &__icon::before {
+      transition: none;
+    }
+
+    @supports selector(::details-content) {
+      &__item::details-content {
+        transition: none;
+      }
+    }
+  }
+}

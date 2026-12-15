@@ -1,0 +1,38 @@
+@use 'variables' as *;
+
+.privacy-copy {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(#{$space-5}, 5vw, #{$space-6});
+  overflow-wrap: anywhere;
+
+  p { max-width: 72ch; }
+  h2 { font-size: calc(var(--about-heading-size) * .8); }
+  a { color: var(--about-heading); }
+}
+
+.footer-credit .privacy-link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  line-height: 1.5;
+  min-height: 24px;
+
+  &:hover { text-decoration-thickness: 2px; }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+
+.home-privacy {
+  --footer-credit-color: var(--muted);
+  --footer-credit-size: 14px;
+  padding-bottom: $space-3;
+
+  @media #{$home-bento} {
+    // Allinea il link al margine inferiore senza ridimensionare le card.
+    position: relative;
+    margin-top: -$home-gap;
+    padding-bottom: 0;
+    line-height: 1;
+  }
+}

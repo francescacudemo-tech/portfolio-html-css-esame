@@ -1,0 +1,195 @@
+@use 'variables' as *;
+
+// Il CV condivide larghezza, margini e temi con About.
+.resume-page {
+  .mini-bento__cv[aria-current] {
+    position: relative;
+    font-weight: 700;
+
+    &::after {
+      position: absolute;
+      right: 16px;
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+}
+
+// About gère la grille verticale, le corps du texte et les collections.
+// Le CV occupe les deux colonnes, sans l'emplacement réservé au portrait.
+.resume {
+  --cs-text: var(--about-ink);
+  --cs-heading: var(--about-heading);
+  --cs-label: var(--about-ink);
+  --cs-muted: var(--muted);
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+
+  p { max-width: none; }
+  ul { margin-bottom: 0; }
+
+  .cs-h3 {
+    margin-top: 0;
+    font-weight: 600;
+    strong { font-weight: 700; }
+    a {
+      color: inherit;
+      text-decoration-color: var(--dusty-rose);
+      &:hover, &:focus-visible { color: var(--about-heading); text-decoration-color: currentColor; }
+    }
+  }
+
+  .about-interests { margin-top: $space-3; }
+  article + article, .resume-row + .resume-row { margin-top: $space-5; }
+  .resume-copy, .resume-tasks, .resume-more { margin-top: $space-4; }
+}
+
+.resume-location {
+  svg {
+    display: inline-block;
+    vertical-align: -.1em;
+    width: .8em;
+    margin-right: .4em;
+    color: var(--about-heading);
+  }
+}
+
+.resume-links {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 3rem;
+  margin-block: clamp(2rem, 3vw, 2.5rem);
+  font-size: 1rem;
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1rem;
+
+    @container (max-width: 35rem) {
+      flex-basis: 100%;
+    }
+  }
+
+  @container (min-width: 35.01rem) {
+    &__group + &__group {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: -1.5rem;
+        width: 1px;
+        height: 1.25rem;
+        background: var(--dusty-rose);
+      }
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 44px;
+    color: var(--about-heading);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--about-heading);
+      outline-offset: 3px;
+    }
+
+    &:not([download]):is(:hover, :focus-visible) {
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  a[download] {
+    padding-inline: 12px;
+    border-radius: 999px;
+    background: var(--porcelain);
+    color: var(--cherry);
+
+    &:hover {
+      background: var(--cherry);
+      color: #fff;
+    }
+  }
+}
+
+.resume-row {
+  display: grid;
+  align-items: baseline;
+  gap: $space-2 $space-4;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cs-h3 { margin-bottom: 0; }
+  .cs-h3 + p { margin-top: $space-2; }
+}
+
+.resume-date {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  gap: .45em;
+  font-variant-numeric: tabular-nums;
+  svg { width: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.4; }
+}
+
+.resume-tasks {
+  list-style: disc;
+  padding-left: 1.2em;
+  li::marker { color: var(--about-heading); }
+}
+
+.resume-skills {
+  display: grid;
+  gap: $space-5 var(--about-column-gap);
+  h2 { grid-column: 1 / -1; }
+  &.about-collection h2 { margin-bottom: 0; }
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.resume-languages li + li { margin-top: 1.125rem; }
+
+@media print {
+  .resume-page {
+    --about-ink: #282929;
+    --about-heading: #800f2f;
+    --muted: #444;
+    background: white;
+    color: var(--about-ink);
+
+    .mini-bento, .language-switch, .resume-links, .about-footer { display: none; }
+    .resume { display: block; width: 100%; padding: 0; font-size: 11pt; }
+    .resume-skills { display: block; }
+    .resume-group, section { margin-top: 1.25rem; }
+    .about-interests { gap: .4rem; }
+    .about-interests li { padding: .15rem .4rem; font-size: 10pt; }
+    article, .resume-group, .resume-row { break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; }
+  }
+}

@@ -1,0 +1,99 @@
+// ============================================================
+// Design tokens: unica fonte di verità per colori, spazi, font
+// ============================================================
+
+@use 'sass:color';
+
+// Font
+$font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+$font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+// Palette: tema chiaro
+$c-canvas: #f3f1ee;          // sfondo pagina: stacca le card bianche (stile bento)
+$c-bg-glass: rgba(243, 241, 238, 0.85);
+$c-surface: #ffffff;
+$contact-field-bg: #f8f7f5;
+$c-text: #1d1b24;
+$c-muted: #625f78;
+$c-line: #e7e4ee;
+$c-accent: #5b4bf0;
+$c-accent-ink: #ffffff;
+$c-accent-soft: #eeebff;
+$c-warm: #ff8f6b;
+$c-sage: #8fc9b0;
+$c-shadow: rgba(29, 27, 36, 0.08);
+$c-pill: rgba(29, 27, 36, 0.07);   // sfondo della navigazione a pillola
+
+// Tinte ricavate dalla palette con color.mix() di Sass (nessun colore nuovo)
+$c-warm-soft: color.mix($c-warm, #ffffff, 40%);
+$c-sage-soft: color.mix($c-sage, #ffffff, 40%);
+$c-sage-ink: #2c6e57;              // salvia scura per testo piccolo (contrasto AA)
+
+// Palette: tema scuro (prefers-color-scheme)
+$d-canvas: #0e0d14;
+$d-bg-glass: rgba(14, 13, 20, 0.85);
+$d-surface: #171521;
+$d-text: #f1eff7;
+$d-muted: #a8a4c0;
+$d-line: #2a2738;
+$d-accent: #a69cff;
+$d-accent-ink: #14112b;
+$d-accent-soft: #231f47;
+$d-warm-soft: #8a4c3a;
+$d-sage-soft: #2a5446;
+$d-sage-ink: #8fc9b0;
+$d-shadow: rgba(0, 0, 0, 0.4);
+$d-pill: rgba(241, 239, 247, 0.08);
+
+// Breakpoint (i primi tre allineati a Bootstrap)
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1100px;   // da qui la griglia bento passa a 4 colonne
+
+// Scala di spaziatura (base 4px)
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 2.5rem;
+$space-6: 4rem;
+$space-7: 6rem;
+
+// Raggi e dimensioni
+$radius-s: 10px;
+$radius-m: 18px;
+$radius-l: 28px;          // angolo delle card bento
+$container-max: 75rem;    // 1200px
+$header-h: 5.5rem;
+$bento-gap: 1.125rem;     // 18px tra una card e l'altra
+$bento-row: 17rem;        // altezza riga su desktop: card quasi quadrate
+
+// Homepage a tre colonne (misure del layout di riferimento)
+$bp-home: 810px;          // sotto questa larghezza le colonne si impilano
+$bp-home-height: 640px;   // sotto questa altezza la griglia a schermo intero si schiaccia
+// Griglia a tre colonne alta quanto la finestra: serve larghezza e altezza
+$home-bento: '(min-width: #{$bp-home}) and (min-height: #{$bp-home-height})';
+// Tutti gli altri casi: colonna unica che scorre
+$home-stacked: 'not all and (min-width: #{$bp-home}) and (min-height: #{$bp-home-height})';
+$home-gap: 24px;          // margine esterno e spazio tra colonne e card
+$home-radius: 18px;       // angolo delle card
+$project-card-inset: 20px;
+$project-card-radius: 20px;
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$mini-bento-bar-height: 68px;   // 24px dal bordo + hamburger da 44px
+$home-bg: #ffffff;        // sfondo pagina
+$home-card: #f2f2f2;      // grigio neutro delle card
+$d-home-bg: #0e0d14;      // tema scuro: sfondo pagina
+$d-home-card: #24222c;    // tema scuro: grigio delle card
+
+// Palette ufficiale della homepage (esposta come variabili CSS in _base.scss)
+$cherry: #800f2f;
+$iris: #b9a7f5;
+$matcha: #e7edaa;
+$dusty-rose: #e2c6cb;
+$porcelain: #f4f5f0;
+$hero-gradient: radial-gradient(ellipse at bottom right, var(--dusty-rose), var(--porcelain) 85%);
+
+$font-display: 'Syne', $font-sans;

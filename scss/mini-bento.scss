@@ -1,0 +1,504 @@
+@use 'variables' as *;
+@use 'header-trial';
+@use 'mobile-nav-trial';
+
+// Il popover è nel livello superiore. La pillola resta attiva per chiuderlo.
+html:has(.mini-bento__viewport:popover-open) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+
+  body > :not(.mini-bento, .language-switch) {
+    interactivity: inert;
+    pointer-events: none;
+  }
+}
+
+.home .mini-bento {
+  background: var(--home-bg);
+
+  @media #{$home-bento} {
+    // Durante una rotazione il menu già aperto deve restare richiudibile.
+    &:not(:has(:popover-open)) { display: none; }
+    position: fixed;
+    min-height: 0;
+    background: transparent;
+  }
+}
+
+@media #{$home-stacked} {
+  .home .mini-bento {
+    --menu-top: max(12px, calc(env(safe-area-inset-top) + 10px));
+  }
+}
+
+.mini-bento {
+  --menu-surface: var(--porcelain);
+  --menu-neutral: #{$home-bg};
+  --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
+  --menu-backdrop: color-mix(in srgb, #{$d-home-bg} 10%, transparent);
+  --menu-top: var(--portfolio-nav-top, 24px);
+  --menu-button-height: 44px;
+  --menu-panel-gap: 8px;
+  --menu-hover: var(--menu-item-hover);
+  --menu-item-hover: #f3e6e9;          // Home, progetti e Curriculum, uguale nei due temi
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  min-height: calc(var(--menu-top) + var(--menu-button-height) + var(--portfolio-nav-bottom, 0px));
+  background: var(--cs-bg, var(--surface));
+  color: var(--cherry);
+  font-family: $font-display;
+  font-weight: 400;
+  line-height: 1.2;
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --menu-surface: var(--dusty-rose);
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--dusty-rose);
+    color: var(--cherry);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  a:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  & :is(button, .mini-bento__panel a) {
+    touch-action: manipulation;
+    transition:
+      background-color 350ms $ease-out,
+      color 350ms $ease-out,
+      scale 120ms $ease-out;
+  }
+
+  & button:focus-visible,
+  & .mini-bento__panel a:focus-visible {
+    outline: 2px solid var(--cherry);
+    outline-offset: -3px;
+  }
+
+  svg:not(.mini-bento__star) {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__trigger {
+    position: fixed;
+    z-index: 100;
+    top: var(--menu-top);
+    inset-inline: 0;
+    margin-inline: auto;
+    width: var(--menu-button-width);
+    height: var(--menu-button-height);
+  }
+
+  &__trigger svg:last-child,
+  &:has(:popover-open) &__trigger svg:first-child { display: none; }
+
+  &:has(:popover-open) &__trigger svg:last-child { display: block; }
+
+  // Solo il pannello occupa il popover, così il clic esterno lo chiude.
+  &__viewport {
+    --menu-offset: calc(var(--menu-top) + var(--menu-button-height) + var(--menu-panel-gap));
+    --menu-edge: max(clamp(10px, 3vw, 24px), env(safe-area-inset-left), env(safe-area-inset-right));
+    position: fixed;
+    inset: var(--menu-offset) 0 auto;
+    margin: 0 auto;
+    width: min(520px, 100% - 2 * var(--menu-edge));
+    max-width: none;
+    height: auto;
+    max-height: calc(100dvh - var(--menu-offset) - max(16px, env(safe-area-inset-bottom)));
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: transparent;
+    color: inherit;
+
+    &::backdrop {
+      background: var(--menu-backdrop);
+      pointer-events: none;
+    }
+  }
+
+  &__panel {
+    --menu-band: 48px;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(132px, .68fr);
+    grid-template-areas: 'home home' 'projects about' 'projects contacts' 'cv cv';
+    grid-template-rows: 44px auto var(--menu-band) var(--menu-band);
+    gap: 8px;
+    width: min(100%, 520px);
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 28px;
+
+    @media (max-width: 420px) {
+      --menu-band: 44px;
+      border-radius: 22px;
+    }
+
+    @media (max-width: 310px) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'home' 'projects' 'about' 'contacts' 'cv';
+      grid-template-rows: 44px auto 116px var(--menu-band) var(--menu-band);
+    }
+  }
+
+  &__surface {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--menu-surface);
+    pointer-events: none;
+  }
+
+  &__home {
+    grid-area: home;
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: var(--menu-button-width);
+    height: var(--menu-button-height);
+    background-color: var(--porcelain);
+
+    &,
+    &:focus-visible {
+      border-radius: 999px;
+    }
+  }
+
+  // Voci distribuite in modo uniforme: 4px tra titolo e prima voce,
+  // 6px in fondo, così il testo ha circa 20px sopra la prima voce e
+  // sotto l'ultima. L'altezza totale resta quella di prima (189,4px).
+  &__projects {
+    --project-highlight-inset: 8px;
+    --project-content-inset: calc(var(--project-highlight-inset) + 12px - 8px);
+    grid-area: projects;
+    padding: 12px 16px 6px;
+    border-radius: 12px;
+    background: var(--menu-neutral);
+
+    h2 {
+      margin: 0 0 4px;
+      color: inherit;
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: normal;
+    }
+
+    ul {
+      display: grid;
+      grid-auto-rows: 1fr;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li + li {
+      border-top: 1px solid var(--dusty-rose);
+    }
+
+    a {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      height: 100%;
+      min-height: 50px;            // + divisore da 1px: righe da 51px
+      margin-inline: -8px;
+      padding: 8px;
+      border-block: 4px solid transparent;
+      border-radius: 8px;
+      font-size: 16px;
+
+      // Il rientro visivo non cambia la larghezza dell'area cliccabile.
+      > span {
+        position: relative;
+        inset-inline-start: var(--project-content-inset);
+        max-inline-size: calc(100% - 2 * var(--project-content-inset) - 14px);
+        min-inline-size: 0;
+        overflow-wrap: break-word;
+      }
+
+      &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0 var(--project-highlight-inset); // Il bordo conserva i 4px sopra e sotto.
+        border-radius: 6px;
+        content: '';
+        pointer-events: none;
+        transition: inherit;
+      }
+    }
+
+    @media (max-width: 420px) {
+      a { font-size: 14px; }
+    }
+
+    @media (max-width: 374px) {
+      // Usa il margine interno della card per dare spazio ai nomi più lunghi.
+      --project-highlight-inset: -4px;
+
+      a > span {
+        max-inline-size: none;
+        min-inline-size: auto;
+        overflow-wrap: normal;
+      }
+    }
+  }
+
+  &__about {
+    grid-area: about;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 12px 0 0;
+    border-radius: 12px;
+    background: var(--iris);
+    font-size: 16px;
+
+    > span {
+      position: relative;
+      z-index: 1;
+      padding-inline: 12px 24px;     // spazio riservato al pallino
+    }
+
+    @media (max-width: 420px) {
+      font-size: 14px;
+    }
+  }
+
+  &__projects a::after,
+  &__about > span::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cherry);
+    visibility: hidden;
+  }
+
+  &__projects a::after {
+    position: relative;
+    inset-inline-end: var(--project-content-inset);
+    flex: 0 0 6px;
+  }
+
+  // About: a destra come nei progetti, centrato sulla prima riga,
+  // sopra il fondo iris e lontano dalla mascotte
+  &__about > span::after {
+    position: absolute;
+    inset-inline-end: 12px;
+    inset-block-start: calc(.6em - 3px);   // metà della riga (line-height 1.2)
+  }
+
+  &__projects [aria-current='page'],
+  &__about[aria-current='page'] > span {
+    font-weight: 700;
+
+    &::after { visibility: visible; }
+  }
+
+  &__star {
+    position: absolute;
+    inset: auto 0 -1px;
+    display: block;
+    width: 100%;
+    height: calc(100% - 34px);
+    overflow: visible;
+    pointer-events: none;
+    transform: scaleX(-1);
+    fill: var(--matcha);
+  }
+
+  &__eye { fill: var(--porcelain); }
+  &__pupil {
+    fill: var(--cherry);
+    transition: translate 400ms $ease-out;
+  }
+  &__smile {
+    fill: none;
+    stroke: var(--cherry);
+  }
+
+  &__contacts {
+    grid-area: contacts;
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    align-items: center;
+    justify-content: center;
+    background: var(--cherry);
+    color: var(--matcha);
+    border-radius: 12px;
+
+    // Cerchio visibile da 34px dentro un'area cliccabile di 44 × 44px
+    a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: 5px;
+      border-radius: 50%;
+      background-clip: content-box;
+    }
+
+    @media (min-width: 421px) {
+      column-gap: 4px;
+    }
+  }
+
+  & .mini-bento__panel .mini-bento__contacts a:focus-visible {
+    outline-color: var(--matcha);
+  }
+
+  &__cv {
+    grid-area: cv;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--menu-neutral);
+    font-size: 16px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & button:hover {
+      background-color: var(--menu-hover);
+    }
+
+    & .mini-bento__projects a:hover::before {
+      background-color: var(--menu-item-hover);
+    }
+
+    & :is(.mini-bento__home, .mini-bento__cv):hover {
+      background-color: var(--menu-item-hover);
+      color: var(--cherry);
+    }
+
+    // Curious Eyes: solo le pupille guardano verso «Sbircia nel mio mondo»
+    & .mini-bento__about:hover .mini-bento__pupil {
+      translate: var(--pupil-x, 4px) var(--pupil-y, -5px);
+    }
+
+    & .mini-bento__contacts a:hover {
+      background-color: var(--matcha);
+      color: var(--cherry);
+    }
+  }
+
+  // Feedback al tap anche con movimento ridotto; nessun hover permanente.
+  & .mini-bento__projects a:active::before {
+    background-color: var(--menu-item-hover);
+  }
+
+  & :is(.mini-bento__home, .mini-bento__cv):active {
+    background-color: var(--menu-item-hover);
+  }
+
+  & button:active {
+    background-color: var(--menu-hover);
+  }
+
+  & .mini-bento__contacts a:active {
+    background-color: var(--matcha);
+    color: var(--cherry);
+  }
+
+  &__about:is(:focus-visible, :active) .mini-bento__pupil {
+    translate: var(--pupil-x, 4px) var(--pupil-y, -5px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & :is(button, .mini-bento__panel a):active {
+      scale: .98;
+    }
+  }
+
+  // Le card si raccolgono sotto la pillola in ordine inverso in chiusura.
+  @media (prefers-reduced-motion: no-preference) {
+    &__viewport {
+      transition: display 400ms allow-discrete, overlay 400ms allow-discrete,
+                  translate 310ms var(--menu-stack) 90ms, opacity 70ms 330ms;
+
+      &::backdrop { transition: background-color 400ms; }
+
+      &:popover-open {
+        transition-delay: 0s;
+        transition-duration: 540ms, 540ms, 420ms, 40ms;
+      }
+    }
+
+    &__surface { clip-path: inset(0 round 28px); transition: clip-path 325ms var(--menu-stack) 75ms; }
+    &__projects { --stack: translate(35%, -73%) rotate(-9deg) scale(.23); --delay: 76ms; }
+    &__about { --stack: translate(-72%, -84%) rotate(9deg) scale(.23); --delay: 116ms; }
+    &__contacts { --stack: translate(-72%, -440%) rotate(6deg) scale(.23); --delay: 156ms; }
+    &__cv { --stack: translate(-5px, -540%) rotate(-7deg) scale(.23); --delay: 196ms; }
+    &__home { --delay: 281ms; }
+    &__star { --delay: 351ms; }
+
+    & .mini-bento__panel :is(.mini-bento__projects, .mini-bento__about, .mini-bento__contacts, .mini-bento__cv, .mini-bento__home, .mini-bento__star) {
+      transition: transform 230ms var(--menu-stack), opacity 120ms,
+                  background-color 350ms $ease-out, color 350ms $ease-out, scale 120ms $ease-out;
+    }
+
+    &__viewport:popover-open &__surface { transition: clip-path 437ms var(--menu-stack); }
+    &__viewport:popover-open &__panel :is(.mini-bento__projects, .mini-bento__about, .mini-bento__contacts, .mini-bento__cv, .mini-bento__home, .mini-bento__star) {
+      transition-duration: 308ms, 160ms, 350ms, 350ms, 120ms;
+      transition-delay: var(--delay), var(--delay), 0s, 0s, 0s;
+    }
+
+    @mixin folded {
+      opacity: 0;
+      translate: 0px var(--menu-origin-y, calc(-1 * (var(--menu-button-height) + var(--menu-panel-gap))));
+
+      &::backdrop { background-color: transparent; }
+      .mini-bento__surface { clip-path: var(--menu-fold, inset(0 calc(50% - 36px) calc(100% - 44px) round 22px)); }
+      :is(.mini-bento__projects, .mini-bento__about, .mini-bento__contacts, .mini-bento__cv, .mini-bento__home) {
+        transform: var(--stack, none);
+        opacity: 0;
+      }
+      .mini-bento__star { transform: translateY(12px) scaleX(-1); opacity: 0; }
+    }
+
+    &__viewport:not(:popover-open) { @include folded; pointer-events: none; }
+    @starting-style {
+      &__viewport:popover-open { @include folded; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & * { transition: none; }
+    &__pupil { translate: none !important; }
+  }
+}
+
+@include header-trial.layout;
+@include mobile-nav-trial.layout;

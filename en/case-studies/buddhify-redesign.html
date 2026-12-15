@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, follow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddhify · Francesca Cudemo</title>
+  <meta name="description" content="I redesigned the website for Buddhify, a meditation app. I wanted people to be able to browse the content, see what the app offers and find what they need to get started.">
+  <meta name="author" content="Francesca Cudemo">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101017" media="(prefers-color-scheme: dark)">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/img/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="../../assets/img/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+
+  <!-- Open Graph (anteprime social) -->
+  <meta property="og:title" content="Buddhify · Francesca Cudemo">
+  <meta property="og:description" content="I redesigned the website for Buddhify, a meditation app. I wanted people to be able to browse the content, see what the app offers and find what they need to get started.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://francescacudemo-tech.github.io/portfolio-html-css-esame/en/case-studies/buddhify-redesign.html">
+  <meta property="og:image" content="https://francescacudemo-tech.github.io/portfolio-html-css-esame/assets/img/case-studies/buddhify-redesign/homepage-redesign-cover.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2280">
+  <meta property="og:image:height" content="1518">
+  <meta property="og:image:alt" content="Redesigned Buddhify homepage with navigation, the headline “Meditation done differently” and an illustration.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Font -->
+  <link href="../../assets/fonts/inner.css" rel="stylesheet">
+
+  <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
+  <link href="../../assets/vendor/bootstrap-5.3.3/bootstrap.min.css" rel="stylesheet">
+  <link href="../../css/main.css?v=132" rel="stylesheet">
+  <link href="../../css/mini-bento.css?v=31" rel="stylesheet">
+  <meta name="twitter:title" content="Buddhify · Francesca Cudemo">
+  <meta name="twitter:description" content="I redesigned the website for Buddhify, a meditation app. I wanted people to be able to browse the content, see what the app offers and find what they need to get started.">
+  <meta name="twitter:image" content="https://francescacudemo-tech.github.io/portfolio-html-css-esame/assets/img/case-studies/buddhify-redesign/homepage-redesign-cover.png?v=2">
+  <meta name="twitter:image:alt" content="Redesigned Buddhify homepage with navigation, the headline “Meditation done differently” and an illustration.">
+  <link rel="canonical" href="https://francescacudemo-tech.github.io/portfolio-html-css-esame/en/case-studies/buddhify-redesign.html">
+  <link rel="alternate" hreflang="it" href="https://francescacudemo-tech.github.io/portfolio-html-css-esame/case-studies/buddhify-redesign.html">
+  <link rel="alternate" hreflang="en-GB" href="https://francescacudemo-tech.github.io/portfolio-html-css-esame/en/case-studies/buddhify-redesign.html">
+  <link rel="alternate" hreflang="x-default" href="https://francescacudemo-tech.github.io/portfolio-html-css-esame/case-studies/buddhify-redesign.html">
+</head>
+<body class="case-study case-study--editorial case-study--buddhify-redesign">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="language-switch" aria-label="Language">
+    <a href="../../case-studies/buddhify-redesign.html" lang="it" hreflang="it" aria-label="IT — Passa all’italiano">IT</a>
+  </nav>
+
+  <div class="mini-bento">
+    <button class="mini-bento__trigger" type="button" popovertarget="mini-bento-menu" aria-label="Portfolio navigation">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="mini-bento-menu" class="mini-bento__viewport" popover="auto">
+      <nav class="mini-bento__panel" aria-label="Portfolio navigation">
+        <div class="mini-bento__surface" aria-hidden="true"></div>
+        <a class="mini-bento__home" autofocus href="../" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+        <section class="mini-bento__projects" aria-labelledby="mini-bento-projects">
+          <h2 id="mini-bento-projects">Projects</h2>
+          <ul>
+            <li><a href="../case-studies/buddhify-guide.html"><span>Buddhify Guide</span></a></li>
+            <li><a href="../case-studies/buddhify-redesign.html" aria-current="page"><span>Buddhify</span></a></li>
+            <li><a href="../case-studies/meditactive.html"><span>MeditActive</span></a></li>
+          </ul>
+        </section>
+        <a class="mini-bento__about" href="../about.html">
+          <span>A peek into my world</span>
+          <svg class="mini-bento__star" viewBox="0 -12 440 244" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="mini-bento-eye-a"><ellipse cx="190" cy="168" rx="25" ry="31" transform="rotate(10 190 168)"/></clipPath>
+              <clipPath id="mini-bento-eye-b"><ellipse cx="255" cy="158" rx="25" ry="31" transform="rotate(10 255 158)"/></clipPath>
+            </defs>
+            <g transform="translate(0,-11)">
+              <path d="M-50 285 C-14 239 34 209 103 174 C53 130 17 89 29 74 C42 55 131 80 192 104 C215 42 233 0 248 0 C274 -2 280 66 287 108 C332 76 398 36 412 49 C437 72 388 132 338 177 C410 198 455 224 490 285 Z"/>
+              <ellipse cx="190" cy="168" rx="25" ry="31" transform="rotate(10 190 168)" class="mini-bento__eye"/>
+              <ellipse cx="255" cy="158" rx="25" ry="31" transform="rotate(10 255 158)" class="mini-bento__eye"/>
+              <g clip-path="url(#mini-bento-eye-a)"><ellipse cx="201" cy="149" rx="19" ry="21" class="mini-bento__pupil"/></g>
+              <g clip-path="url(#mini-bento-eye-b)"><ellipse cx="266" cy="139" rx="19" ry="21" class="mini-bento__pupil"/></g>
+              <path class="mini-bento__smile" d="M216 199 Q229 225 242 197" stroke-width="5.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </a>
+        <div class="mini-bento__contacts" role="group" aria-label="Contact">
+          <a href="../contact.html" aria-label="Contact form">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+              <path d="m3 7 7.9 5.4a2 2 0 0 0 2.2 0L21 7"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/francesca-cudemo-a488b8225/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="4"/>
+              <path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13.25a2.75 2.75 0 0 1 5.5 0v3.25"/>
+            </svg>
+          </a>
+          <a href="https://github.com/francescacudemo-tech" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 22v-3c-3 .8-4-.5-5-2m11 5v-3.6c0-1-.3-1.6-.9-2.1 3-.3 6.1-1.5 6.1-6.6 0-1.4-.5-2.6-1.4-3.5.2-.5.6-1.9-.1-3.7 0 0-1.1-.4-3.8 1.3a13 13 0 0 0-6 0C6.2 2.1 5.1 2.5 5.1 2.5c-.7 1.8-.3 3.2-.1 3.7a5 5 0 0 0-1.4 3.5c0 5.1 3.1 6.3 6.1 6.6-.5.4-.7 1.1-.7 2.1V22"/>
+            </svg>
+          </a>
+        </div>
+        <a class="mini-bento__cv" href="../cv.html" aria-label="CV"><span>CV</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="cs-hero">
+    <p class="cs-eyebrow">Website · UX/UI</p>
+    <h1 class="cs-title">Buddhify</h1>
+    <p class="cs-lead">As part of a course project, I redesigned the website for Buddhify, a meditation app. My goal was to help people explore the content, understand what the app offers and find what they need to get started.</p>
+
+    <figure class="cs-cover cs-cover--contain">
+      <img src="../../assets/img/case-studies/buddhify-redesign/homepage-redesign-cover.png?v=2" width="2280" height="1518" alt="Redesigned Buddhify homepage with navigation, the headline “Meditation done differently” and an illustration.">
+    </figure>
+  </header>
+
+  <main class="cs-main" id="main">
+    <dl class="cs-meta">
+      <div>
+        <dt>Role</dt>
+        <dd>UX/UI Designer</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>4 weeks</dd>
+      </div>
+      <div>
+        <dt>Sector</dt>
+        <dd>Health &amp; Fitness</dd>
+      </div>
+      <div>
+        <dt>Project type</dt>
+        <dd>Redesign</dd>
+      </div>
+      <div>
+        <dt>Context</dt>
+        <dd>Course project · start2impact</dd>
+      </div>
+    </dl>
+
+    <section class="cs-section" aria-labelledby="contesto">
+      <p class="cs-eyebrow">Context</p>
+      <h2 class="cs-h2" id="contesto">First, a closer look at the existing site</h2>
+      <p>Buddhify offers meditations you can listen to while walking, on a break or when you need a moment to stop. You don’t have to follow a routine. You can pick a practice based on what you’re doing or how you’re feeling.</p>
+      <p>Before redesigning the site, I reviewed it on desktop and mobile using Nielsen’s usability heuristics. I mapped the existing site structure to see how the content was organised and compared Buddhify with Headspace, Calm and Meditopia.</p>
+      <p>I wanted to hear from other people too. I read online reviews and put together a 17-question survey. The 20 responses helped me understand people’s habits and what they looked for in a meditation app.</p>
+      <figure class="cs-media cs-survey">
+        <ul class="cs-survey__grid" role="list">
+          <li>
+            <strong>80%</strong>
+            <p>Rated a simple, intuitive interface as fairly or very important.</p>
+          </li>
+          <li>
+            <strong>75%</strong>
+            <p>Thought a search bar would make the app easier to use.</p>
+          </li>
+          <li>
+            <strong>60%</strong>
+            <p>Would prefer to try an app for free before paying for it.</p>
+          </li>
+          <li>
+            <strong>60%</strong>
+            <p>Preferred to use a smartphone to access a meditation app.</p>
+          </li>
+        </ul>
+        <figcaption class="cs-note">Exploratory survey · 20 participants</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section" aria-labelledby="problema">
+      <p class="cs-eyebrow">Problem</p>
+      <h2 class="cs-h2" id="problema">When finding something takes too many steps</h2>
+      <p>I revisited the Buddhify site with the survey responses in mind. Exploring the site and comparing it with competitors helped me identify four areas to work on.</p>
+      <p><strong>Navigation</strong> – The menu wasn’t always easy to access, and finding your way between sections could take several steps.</p>
+      <p><strong>Content and access</strong> – The site could do a better job of showing which practices were available and how to access them.</p>
+      <p><strong>Meditation Wheel</strong> – The Meditation Wheel was a distinctive part of Buddhify, though it took some exploring to work out how to use it.</p>
+      <p><strong>Free trial</strong> – Many survey participants wanted to try the service before paying, but the original site didn’t make that option obvious.</p>
+      <p>I focused mainly on navigation and how the content was presented. I wanted the site to be easier to explore, even for people who had never used Buddhify.</p>
+    </section>
+
+    <section class="cs-section" aria-labelledby="soluzione">
+      <p class="cs-eyebrow">Solution</p>
+      <h2 class="cs-h2" id="soluzione">I thought I’d need to add things. I ended up taking them out.</h2>
+      <p>I added sections and cards to the first drafts because I thought they’d make the site feel more complete. When I looked at the screens again, too many elements were competing for attention.</p>
+      <p>I also considered a search bar: 75% of the people who answered the survey thought it would make the app easier to use. Once I’d reorganised the navigation and content, I left it out. I wanted people to find the information through the site’s structure.</p>
+      <p>I simplified the menu and reorganised the meditation categories. I also made it clearer what was included and made the free trial easier to spot.</p>
+      <div class="cs-carousel" role="group" aria-label="Videos of the redesign">
+        <div class="cs-carousel__nav">
+          <div class="cs-carousel__controls" role="group" aria-label="Video navigation">
+            <a href="#buddhify-slide-1" aria-label="Go to video 1 of 4"></a>
+            <a href="#buddhify-slide-2" aria-label="Go to video 2 of 4"></a>
+            <a href="#buddhify-slide-3" aria-label="Go to video 3 of 4"></a>
+            <a href="#buddhify-slide-4" aria-label="Go to video 4 of 4"></a>
+          </div>
+        </div>
+        <ul class="cs-carousel__track" id="buddhify-video-slides" role="list" aria-label="Scroll through the redesign videos" tabindex="0">
+          <li id="buddhify-slide-1" aria-label="1 of 4">
+            <figure>
+              <video controls src="../../assets/img/case-studies/buddhify-redesign/menu.mp4" muted playsinline preload="metadata" width="610" height="1322" aria-label="A simpler menu"></video>
+              <figcaption class="cs-carousel__copy">
+                <h3>A simpler menu</h3>
+                <p>The main sections, within easy reach.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li id="buddhify-slide-2" aria-label="2 of 4">
+            <figure>
+              <video controls src="../../assets/img/case-studies/buddhify-redesign/quotidianita.mp4" muted playsinline preload="metadata" width="610" height="1318" aria-label="Meditation in everyday life"></video>
+              <figcaption class="cs-carousel__copy">
+                <h3>Meditation in everyday life</h3>
+                <p>Practices for different moments of the day.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li id="buddhify-slide-3" aria-label="3 of 4">
+            <figure>
+              <span class="cs-carousel__frame">
+                <video controls src="../../assets/img/case-studies/buddhify-redesign/offerta.mp4" muted playsinline preload="metadata" width="618" height="1334" aria-label="A clearer view of what’s included"></video>
+              </span>
+              <figcaption class="cs-carousel__copy">
+                <h3>A clearer view of what’s included</h3>
+                <p>Membership benefits at a glance.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li id="buddhify-slide-4" aria-label="4 of 4">
+            <figure>
+              <video controls src="../../assets/img/case-studies/buddhify-redesign/pratica.mp4" muted playsinline preload="metadata" width="610" height="1318" aria-label="Finding the right practice"></video>
+              <figcaption class="cs-carousel__copy">
+                <h3>Finding the right practice</h3>
+                <p>Meditations organised into categories for easy browsing.</p>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="iterazione">
+      <p class="cs-eyebrow">Iteration and refinement</p>
+      <h2 class="cs-h2" id="iterazione">I wasn’t convinced by my first idea</h2>
+      <p>To help people browse the meditation categories, I originally designed a set of filters, each in its own small card.</p>
+      <p>Once I put the filters into the interface, I saw how much room they took up, especially on mobile. They were meant to help people browse, but they risked distracting from the meditations themselves.</p>
+      <p>In Figma, I replaced the cards with a more compact tab bar and used icons to distinguish between categories.</p>
+      <p>The options were still there, and the meditations had more room.</p>
+      <figure class="cs-media">
+        <img src="../../assets/img/case-studies/buddhify-redesign/filter-chips.png" width="1920" height="360" loading="lazy" alt="Filters for All, Walking, At Work, Travel, Sleep and Calm.">
+        <figcaption class="cs-note">Initial concept · Filter chips</figcaption>
+      </figure>
+      <figure class="cs-media">
+        <img src="../../assets/img/case-studies/buddhify-redesign/tab-bar.png" width="1776" height="240" loading="lazy" alt="Final tab bar for the meditation categories.">
+        <figcaption class="cs-note">Final design · Tab bar</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section" aria-labelledby="design-system">
+      <p class="cs-eyebrow">Design System</p>
+      <h2 class="cs-h2" id="design-system">Bringing all the pieces together</h2>
+      <p>Once the screens were in place, I looked at the elements that kept coming up across the site.</p>
+      <p>I chose light tones, dark green and orange. I wanted the site to feel calm, with orange drawing attention to the main actions.</p>
+      <p>I used Instrument Sans for the text and turned buttons, cards and other recurring elements into Figma components.</p>
+      <p>The components helped me keep the screens consistent and made it easier to update anything that wasn’t working.</p>
+      <figure class="cs-media cs-media--uncropped">
+        <img src="../../assets/img/case-studies/buddhify-redesign/design-system-components.png" width="4623" height="2487" loading="lazy" alt="Buddhify design system showing the filter bar, membership and meditation cards, buttons, Instrument Sans weights and colour palette.">
+      </figure>
+    </section>
+
+    <section class="cs-section" aria-labelledby="riflessione">
+      <h2 class="cs-h2" id="riflessione">Not everything you add is useful</h2>
+      <p>The most interesting part of this project was learning to question my first ideas.</p>
+      <p>An idea can feel right in a first draft. Seeing it in the interface can change your mind.</p>
+      <p>I want to bring that into future projects by looking closely at my decisions and being willing to change them when I need to.</p>
+    </section>
+
+    <section class="cs-section reflection-accordion" aria-labelledby="buddhify-redesign-a-mente-fredda">
+      <h2 class="cs-h2" id="buddhify-redesign-a-mente-fredda">Looking back</h2>
+      <section class="reflection-accordion__group reflection-accordion__group--rose" aria-labelledby="buddhify-redesign-prossimi-passi">
+        <h3 class="cs-h3" id="buddhify-redesign-prossimi-passi">Next steps</h3>
+        <details class="reflection-accordion__item" name="buddhify-redesign-prossimi-passi">
+          <summary>
+            <span>Going beyond the survey</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Responses from 20 people gave me a starting point. I’d like to explore some of their needs through interviews and understand the reasons behind their answers.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-prossimi-passi">
+          <summary>
+            <span>Do the icons work without labels?</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>The tab bar freed up space on mobile. I’d like to test whether people recognise each category and find out if some icons also need a text label.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-prossimi-passi">
+          <summary>
+            <span>Getting around without a search bar</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>I left out the search bar after reorganising the content. I’d like to check whether people can actually find what they’re looking for with the new navigation.</p>
+        </details>
+      </section>
+      <section class="reflection-accordion__group reflection-accordion__group--matcha" aria-labelledby="buddhify-redesign-nuove-consapevolezze">
+        <h3 class="cs-h3" id="buddhify-redesign-nuove-consapevolezze">What I learnt</h3>
+        <details class="reflection-accordion__item" name="buddhify-redesign-nuove-consapevolezze">
+          <summary>
+            <span>My own impressions can only take me so far</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Comparing my observations with the survey responses helped me consider needs I might have given less weight on my own.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-nuove-consapevolezze">
+          <summary>
+            <span>Not every request becomes a feature</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>I learnt that when people ask for a feature, it helps to understand what they need from it. The search bar was a good example: there was more than one way to make things easier to find.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-nuove-consapevolezze">
+          <summary>
+            <span>Looking beyond the project</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Looking at competitors showed me other ways to organise content and features. That gave me more options to consider in my own design.</p>
+        </details>
+      </section>
+    </section>
+
+    <div class="cs-section cs-section--closing">
+      <a class="cs-button cs-button--prototype" href="https://www.figma.com/design/6MFzn47GUPP7Na7gddbODw/Buddhify?node-id=2513-927&amp;t=2IogrsCCOIGJL1GM-1" target="_blank" rel="noopener" aria-label="Explore the Figma prototype. Have a look around! (opens in a new tab)">
+        <span class="cs-button__swap" aria-hidden="true">
+          <span>Explore the Figma prototype</span>
+          <span>Have a look around!</span>
+        </span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="cs-footer">
+    <a class="cs-button cs-button--home" href="../index.html"><span class="cs-button__label">Back home</span></a>
+    <p class="footer-credit">© 2026 Francesca Cudemo <span aria-hidden="true">·</span> <a class="privacy-link" href="../privacy.html">Privacy policy</a></p>
+  </footer>
+</body>
+</html>

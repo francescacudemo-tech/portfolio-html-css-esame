@@ -1,0 +1,32 @@
+// ============================================================
+// main.scss: punto d'ingresso.
+// Compila con:  sass scss/main.scss css/main.css
+// (sviluppo)    sass --watch scss/main.scss:css/main.css
+// Il CSS locale di Bootstrap viene caricato prima. Questo file
+// lo personalizza con i design token del sito.
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'base' as *;
+@use 'layout' as *;
+@use 'components' as *;
+@use 'home' as *;
+@use 'hello-bar' as *;
+@use 'cv-cover' as *;
+@use 'offset-card' as *;
+@use 'about-star' as *;
+@use 'status-pill' as *;
+@use 'hero-card' as *;
+@use 'case-study' as *;
+@use 'case-study-meditactive' as *;
+@use 'reflection-accordion' as *;
+
+@use 'about';
+
+@use 'language-switch';
+
+@use 'resume';
+
+@use 'contact';
+
+@use 'privacy';

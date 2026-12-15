@@ -1,0 +1,378 @@
+// ============================================================
+// Layout: header con nav a pillola (Flexbox), griglia bento
+// (CSS Grid con aree nominate), griglie, footer, pagine CV e Contatti
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------- Header: sticky su TUTTI i viewport, mobile incluso ----------
+// Tre elementi: logo a sinistra, navigazione a pillola al centro, Contatti a destra
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+.site-header__inner {
+  @include flex-between($space-3);
+  min-height: 4.5rem;
+
+  @media (min-width: $bp-md) {
+    min-height: $header-h;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &__mark {
+    @include flex-center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 11px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  // Il nome compare solo dove c'è spazio accanto alla pillola
+  &__name {
+    display: none;
+
+    @media (min-width: $bp-lg) {
+      display: inline;
+    }
+  }
+}
+
+// Navigazione a pillola
+.nav {
+  display: flex;
+  flex-wrap: nowrap;   // la classe .nav di Bootstrap andrebbe a capo
+  align-items: center;
+  gap: 0;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--pill);
+
+  &__link {
+    padding: 0.45rem 0.5rem;
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.15s ease;
+
+    // Dai 400px in su c'è spazio per voci più ariose
+    @media (min-width: 400px) {
+      padding: 0.45rem 0.7rem;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: $bp-sm) {
+      padding: 0.45rem 1rem;
+      font-size: 0.9375rem;
+    }
+
+    &:hover {
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    &[aria-current='page'] {
+      background: var(--surface);
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+
+    // Su mobile "Contatti" entra nella pillola
+    &--mobile {
+      @media (min-width: $bp-sm) {
+        display: none;
+      }
+    }
+  }
+}
+
+// Link "Contatti" a destra (da tablet in su)
+.header-cta {
+  display: none;
+  padding: 0.45rem 0;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+
+  @media (min-width: $bp-sm) {
+    display: inline-block;
+  }
+
+  &:hover,
+  &[aria-current='page'] {
+    color: var(--accent);
+  }
+}
+
+// ---------- Griglia bento (CSS Grid con aree nominate) ----------
+// Mobile: 1 colonna · Tablet: 2 colonne · Desktop: 4 colonne.
+// L'ordine nell'HTML segue l'ordine di lettura: la griglia cambia solo la posizione.
+.bento {
+  display: grid;
+  gap: $bento-gap;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'hero'
+    'verbi'
+    'foto'
+    'tools'
+    'redesign'
+    'medit'
+    'about'
+    'tema'
+    'guide'
+    'cta';
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(15rem, auto);
+    grid-template-areas:
+      'hero     hero'
+      'verbi    foto'
+      'tools    foto'
+      'redesign medit'
+      'tema     medit'
+      'about    about'
+      'guide    guide'
+      'cta      cta';
+  }
+
+  @media (min-width: $bp-xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: $bento-row;
+    grid-template-areas:
+      'hero  hero     verbi foto'
+      'tools redesign medit foto'
+      'about about    medit tema'
+      'guide guide    cta   cta';
+  }
+}
+
+// Ogni card prende la sua area
+.tile--hero { grid-area: hero; }
+.tile--verbi { grid-area: verbi; }
+.tile--foto { grid-area: foto; }
+.tile--tools { grid-area: tools; }
+.tile--redesign { grid-area: redesign; }
+.tile--medit { grid-area: medit; }
+.tile--about { grid-area: about; }
+.tile--tema { grid-area: tema; }
+.tile--guide { grid-area: guide; }
+.tile--cta { grid-area: cta; }
+
+// ---------- Griglie semplici ----------
+.grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $bento-gap;
+
+  @media (min-width: $bp-md) {
+    @include grid(3, $bento-gap);
+  }
+}
+
+// Design tokens showcase: aree nominate con grid-template-areas
+.tokens {
+  display: grid;
+  gap: $bento-gap;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'colors'
+    'type'
+    'space';
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-areas:
+      'colors type'
+      'colors space';
+  }
+
+  &__colors {
+    grid-area: colors;
+  }
+
+  &__type {
+    grid-area: type;
+  }
+
+  &__space {
+    grid-area: space;
+  }
+}
+
+// ---------- Footer ----------
+.footer-credit {
+  margin: 0;
+  color: var(--footer-credit-color, inherit);
+  font-family: $font-sans;
+  font-size: var(--footer-credit-size, inherit);
+  font-weight: 400;
+  text-align: center;
+}
+
+.site-footer {
+  margin-top: $space-6;
+  border-top: 1px solid var(--line);
+  padding: $space-5 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+
+  @media (min-width: $bp-md) {
+    margin-top: 5rem;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-3;
+
+    a {
+      color: var(--muted);
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+// ---------- Pagina CV ----------
+.cv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $bento-gap;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: $bento-gap;
+
+    @media (min-width: $bp-lg) {
+      position: sticky;
+      top: calc(#{$header-h} + #{$space-3});
+      align-self: start;
+    }
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: $bento-gap;
+  }
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-1;
+    padding-bottom: $space-4;
+    border-bottom: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    @media (min-width: $bp-md) {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: $space-4;
+    }
+  }
+
+  &__date {
+    font-family: $font-mono;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    padding-top: 0.25rem;
+  }
+}
+
+// ---------- Pagina Contatti ----------
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $bento-gap;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+
+  &__info {
+    @include card($space-5 $space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-4;
+
+    @media (min-width: $bp-md) {
+      padding: $space-5;
+    }
+  }
+}
+
+// ---------- Stampa (il CV è pensato anche per essere stampato) ----------
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .no-print {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .cv {
+    display: block;
+  }
+
+  .cv-card,
+  .cv-block {
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+}

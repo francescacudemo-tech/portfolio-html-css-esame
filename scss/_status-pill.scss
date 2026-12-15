@@ -1,0 +1,68 @@
+// ============================================================
+// Indicatore di disponibilità (colonna 3, tra About e Curriculum)
+//
+// Composizione editoriale, nessun contenitore:
+//   linea — pallino — testo — linea
+// Le due linee (1px, opacità 40%) si dividono in parti uguali lo
+// spazio libero, così sono lunghe uguali e arrivano ai bordi.
+// Pallino e testo al 100%: 8px tra pallino e testo, 12px tra il
+// gruppo e le linee. Altezza minima 30px, adattabile al testo.
+// Tema chiaro: Cherry. Tema scuro: Matcha (prefers-color-scheme,
+// come il resto della homepage). Statica: non è un pulsante.
+// ============================================================
+@use 'variables' as *;
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 30px;
+  margin: 0;                       // è un <p>: niente margine di Bootstrap
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;   // niente grigio della card vuota
+  color: var(--cherry);
+  font-family: $font-sans;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+
+  @media (prefers-color-scheme: dark) {
+    color: var(--matcha);
+  }
+
+  // Linee ai lati
+  &::before,
+  &::after {
+    content: '';
+    flex: 1 1 0;
+    min-width: 8px;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.4;
+  }
+
+  &::before {
+    margin-right: 12px;
+  }
+
+  &::after {
+    margin-left: 12px;
+  }
+
+  &__dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  &__text {
+    min-width: 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+}

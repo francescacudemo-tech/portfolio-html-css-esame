@@ -1,0 +1,63 @@
+@use 'variables' as *;
+
+// Prova mobile. Il contenuto scorre sopra la zona del pulsante fisso.
+@mixin layout {
+  @media screen and (max-width: $bp-md - 1px),
+         screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+    html {
+      --trigger-bottom: calc(24px + env(safe-area-inset-bottom));
+      --nav-space: calc(var(--trigger-bottom) + 44px + 12px);
+      overflow: hidden;
+    }
+
+    body {
+      height: calc(100dvh - var(--nav-space));
+      overflow-y: auto;
+      scroll-padding-block: calc(var(--portfolio-nav-top, 24px) + 56px) 12px;
+    }
+
+    html:has(.mini-bento__viewport:popover-open) {
+      scrollbar-gutter: auto;
+      body { overflow-y: hidden; }
+    }
+
+    .language-switch {
+      inset-inline: auto var(--nav-edge);
+    }
+
+    .mini-bento__trigger {
+      inset: auto 0 var(--trigger-bottom);
+      margin-inline: auto;
+      width: 52px;
+    }
+
+    .mini-bento__trigger svg:not(.mini-bento__star) {
+      width: 20px;
+      height: 20px;
+    }
+
+    .mini-bento__viewport {
+      --menu-origin-y: calc(var(--menu-button-height) + var(--menu-panel-gap));
+      --menu-fold: inset(calc(100% - 44px) calc(50% - 26px) 0 round 22px);
+      --panel-bottom: calc(var(--trigger-bottom) + var(--menu-origin-y));
+      inset: auto 0 var(--panel-bottom);
+      margin-inline: auto;
+      max-height: calc(100dvh - var(--panel-bottom) - var(--menu-top) - 56px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mini-bento__projects { --stack: translate(35%, 73%) rotate(-9deg) scale(.23); }
+      .mini-bento__about { --stack: translate(-72%, 84%) rotate(9deg) scale(.23); }
+      .mini-bento__contacts { --stack: translate(-72%, 110%) rotate(6deg) scale(.23); }
+      .mini-bento__cv { --stack: translateY(50%) rotate(-7deg) scale(.23); }
+    }
+
+    // Con la tastiera touch lascia tutto lo spazio disponibile ai campi.
+    @media (pointer: coarse) {
+      .contact-page:has(:is(input, textarea, select):focus):not(:has(:popover-open)) {
+        height: 100dvh;
+        .mini-bento__trigger { opacity: 0; pointer-events: none; }
+      }
+    }
+  }
+}

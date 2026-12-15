@@ -1,0 +1,62 @@
+// ============================================================
+// Mixin riutilizzabili
+// ============================================================
+@use 'variables' as *;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between($gap) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap;
+}
+
+// Griglia responsive: $cols colonne con gap
+@mixin grid($cols, $gap) {
+  display: grid;
+  grid-template-columns: repeat($cols, minmax(0, 1fr));
+  gap: $gap;
+}
+
+// Superficie "card" bento: bianca, angoli molto arrotondati, nessun bordo
+@mixin card($pad) {
+  background: var(--surface);
+  border-radius: $radius-l;
+  padding: $pad;
+}
+
+// Etichetta compatta (pill)
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@mixin focus-ring {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@mixin editorial-caption($color) {
+  margin-block-start: $space-3;
+  color: $color;
+  font: 400 0.875rem / 1.4 $font-sans;
+  text-align: center;
+}
+
+@mixin project-card-title {
+  font-family: $font-display;
+  font-size: max(14px, min(5.2cqw, 10cqh));
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,89 @@
+// ============================================================
+// Hero (colonna 1, in alto): presentazione editoriale, statica
+// (riferimento: hero-janelle-senza-italia.html)
+//
+// Ruolo in alto, nome e descrizione centrati verticalmente.
+// ============================================================
+@use 'variables' as *;
+
+
+.hero-card {
+  --hero-language-top: clamp(6px, 2.5cqw, 18px);
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;     // i testi seguono la larghezza della card
+  background-color: var(--porcelain);  // sostituisce il grigio della card vuota
+  background-image: $hero-gradient;
+  color: var(--cherry);
+
+  // Ruolo
+  &__meta {
+    position: absolute;
+    top: 10%;
+    inset-inline: var(--home-card-padding, 9.4%);
+    margin: 0;
+    font-family: $font-display;
+    font-size: max(12px, 3.5cqw);
+    font-weight: 500;
+    line-height: 1.48;
+    letter-spacing: -0.015em;
+
+    @media (min-width: $bp-xl) and (min-height: $bp-home-height) and (pointer: fine) {
+      top: calc(10% + 24px);
+    }
+  }
+
+  // Nome + descrizione
+  &__intro {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    inset-inline: var(--home-card-padding, 9.4%);
+  }
+
+  @container (max-width: 450px) {
+    &__intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      inset-block: calc(var(--hero-language-top) + 44px + 4px) 8px;
+      transform: none;
+    }
+  }
+
+  &__name {
+    margin: 0 0 1.8cqw;
+    color: inherit;
+    font-family: $font-display;
+    font-size: max(21px, 6.9cqw);
+    font-weight: 700;
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+  }
+
+  &__text {
+    margin: 0;
+    font-family: $font-display;
+    font-size: max(12px, 3.5cqw);
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+
+    &:lang(en) {
+      text-wrap: balance;
+    }
+  }
+
+  @media #{$home-bento} {
+    @media (pointer: coarse) {
+      &__meta {
+        top: clamp(10%, calc(50% - 140px), 28%);
+      }
+
+      &__meta,
+      &__text {
+        font-size: max(14px, 3.5cqw);
+      }
+    }
+  }
+}

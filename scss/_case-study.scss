@@ -1,0 +1,939 @@
+// ============================================================
+// Pagine dei case study: layout editoriale continuo
+// (struttura di riferimento: janelleamores.design/brownthought)
+//
+// Una sola colonna centrata da 760px (su 1440px: 340px per lato) per tutto:
+// testi, cover, informazioni e visual condividono lo stesso
+// margine sinistro. Niente card: una pagina che scorre.
+//
+//   body.case-study
+//     .mini-bento             navigazione condivisa dei case study
+//     header.cs-hero          occhiello, titolo, sottotitolo, cover
+//     main.cs-main
+//       dl.cs-meta            riga di informazioni di progetto
+//       section.cs-section    (occhiello) + h2 + paragrafi
+//       figure.cs-media       visual a piena colonna, angoli 18px
+//       .cs-panel             superficie neutra per il video verticale
+//       .cs-note              didascalia editoriale
+//       a.cs-button           pulsante a piena colonna
+//     footer.cs-footer        firma centrata
+//
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$cs-col: 760px;              // colonna unica (più aria ai lati)
+$cs-side: clamp(20px, 6vw, 64px);  // margine minimo ai lati
+$cs-radius: 18px;
+$cs-ease: cubic-bezier(.22, 1, .36, 1);
+$cs-carousel-vertical: 900px;
+
+@mixin cs-col {
+  width: var(--cs-column-width);
+  margin-inline: auto;
+}
+
+// ---------- Pagina ----------
+body.case-study {
+  --cs-column-width: min(#{$cs-col}, 100% - 2 * #{$cs-side});
+  --cs-bg: #{$home-bg};
+  --cs-heading: var(--cherry);
+  --cs-label: #705b86;
+  --cs-ink: #282929;
+  --cs-text: var(--cs-ink);
+  --cs-muted: #666668;
+  --cs-surface: var(--porcelain);
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font-family: $font-display;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  @media (prefers-color-scheme: dark) {
+    --cs-bg: #101017;
+    --cs-heading: var(--dusty-rose);
+    --cs-label: var(--iris);
+    --cs-text: var(--porcelain);
+    --cs-muted: #b8b8bf;
+    --cs-surface: #{$d-home-card};
+  }
+
+  ::selection {
+    background: var(--matcha);
+    color: var(--cherry);
+  }
+
+  // Il Mini Bento applica i propri colori ai link e al focus.
+  :where(.cs-main, .cs-footer) a:where(:not(.cs-button)) {
+    color: var(--cs-heading);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--cs-heading);
+    outline-offset: 4px;
+  }
+
+  .skip-link {
+    background: var(--cs-surface);
+    color: var(--cs-heading);
+  }
+}
+
+// ---------- Pillola di navigazione ----------
+.cs-pill {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 22px 10px;
+    border-radius: 0 0 16px 16px;
+    background: var(--cherry);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// ---------- Copertina ----------
+.cs-hero {
+  @include cs-col;
+  padding-top: calc(clamp(80px, 8.4vw, 120px) - #{$mini-bento-bar-height});
+}
+
+.cs-eyebrow {
+  margin: 0 0 8px;
+  color: var(--cs-label);
+  font-size: clamp(15px, 1.7vw, 18px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.cs-title {
+  margin: 0 0 12px;
+  color: var(--cs-heading);
+  font-family: $font-display;
+  font-size: clamp(36px, 5.4vw, 64px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.cs-lead {
+  margin: 0;
+  color: var(--cs-text);
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.cs-cover {
+  margin: clamp(40px, 4.5vw, 56px) 0 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: $cs-radius;
+  }
+
+  &--contain {
+    aspect-ratio: var(--cs-cover-ratio, 2048 / 1365);
+    overflow: hidden;
+    border-radius: $cs-radius;
+    background: var(--cs-cover-background, var(--cs-surface));
+
+    img {
+      height: 100%;
+      border-radius: 0;
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+}
+
+// ---------- Informazioni di progetto ----------
+.cs-meta {
+  @include cs-col;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+  margin-block: clamp(#{$space-4}, 5vw, #{$space-5}) 0;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  dt {
+    margin-bottom: 8px;
+    color: var(--cs-label);
+    font-family: $font-display;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--cs-text);
+    font-family: $font-sans;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+}
+
+// ---------- Sezioni ----------
+.cs-main {
+  padding-bottom: 8px;
+}
+
+.cs-section {
+  @include cs-col;
+  margin-top: clamp(52px, 6vw, 80px);
+
+  .cs-eyebrow {
+    font-size: 14px;
+  }
+
+  > p:not(.cs-eyebrow) {
+    margin: 0 0 1em;
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  // Testo che prosegue dopo un visual, nella stessa sezione
+  &--continue {
+    margin-top: 32px;
+  }
+}
+
+.cs-h2 {
+  margin: 0 0 16px;
+  color: var(--cs-heading);
+  font-family: $font-display;
+  font-size: clamp(30px, 4.5vw, 40px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.cs-h3 {
+  margin: 28px 0 12px;
+  color: var(--cs-label);
+  font-family: $font-display;
+  font-size: clamp(24px, 3.6vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+// ---------- Visual ----------
+.cs-media {
+  margin: 24px 0 0;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: $cs-radius;
+  }
+}
+
+// Il contorno interno rimane visibile anche dentro i mockup ritagliati.
+:is(.cs-panel, .cs-carousel) video:focus-visible {
+  outline: 3px solid var(--cherry);
+  outline-offset: -6px;
+}
+
+.cs-media--uncropped > img {
+  border-radius: 0;
+}
+
+.cs-survey__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: 20px;
+    border-radius: $project-card-radius;
+    background: var(--porcelain);
+    color: var(--cs-ink);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cherry);
+    font: 700 48px / 1 $font-display;
+  }
+
+  p {
+    margin: 0;
+    font: 400 16px / 1.45 $font-sans;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cs-carousel {
+  --cs-video-width: 260px;
+  --cs-slide-gap: 0px;
+  display: grid;
+  justify-items: center;
+  gap: $space-3;
+  margin-block-start: $space-4;
+
+  &__track {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    gap: var(--cs-slide-gap);
+    width: min(100%, var(--cs-video-width));
+    margin: 0;
+    padding: 0;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    list-style: none;
+
+    > li {
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+
+  figure {
+    display: grid;
+    justify-items: center;
+    gap: $space-3;
+    margin: 0;
+  }
+
+  video {
+    display: block;
+    width: min(100%, var(--cs-video-width));
+    height: auto;
+    aspect-ratio: 610 / 1322;
+    object-fit: contain;
+    border-radius: $cs-radius;
+    background: var(--cs-surface);
+  }
+
+  &__copy {
+    width: 100%;
+    max-width: 320px;
+    text-align: left;
+
+    h3 {
+      margin: 0 0 12px;
+      color: var(--cs-heading);
+      font: 600 24px / 1.2 $font-display;
+    }
+
+    p {
+      margin: 0;
+      color: var(--cs-text);
+      font: 400 16px / 1.5 $font-sans;
+    }
+  }
+
+  // Paginazione con link alle quattro slide
+  &__nav {
+    order: 1;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--cs-surface);
+  }
+
+  &__controls a {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cs-label);
+    cursor: pointer;
+
+    &::before {
+      width: 8px;
+      height: 8px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      content: '';
+    }
+
+  }
+
+  :is(&__track, &__controls a):focus-visible {
+    outline: 2px solid var(--cs-heading);
+    outline-offset: 3px;
+  }
+
+  &__controls a { text-decoration: none; }
+
+  @media (min-width: 601px) {
+    --cs-video-width: clamp(200px, 30vw, 260px);
+    justify-items: stretch;
+
+    &__track {
+      width: 100%;
+    }
+
+    &__nav {
+      justify-self: center;
+    }
+
+    figure {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: $space-4;
+    }
+
+    &__track > li:nth-child(even) video {
+      order: 1;
+    }
+  }
+
+  @media (min-width: $cs-carousel-vertical) {
+    --cs-video-width: 270px;
+    --cs-slide-gap: 10px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    justify-items: stretch;
+    gap: $space-4;
+
+    &__track {
+      width: 100%;
+      height: calc(var(--cs-video-width) * 1322 / 610);
+      grid-column: 2;
+      grid-row: 1;
+      grid-auto-columns: auto;
+      grid-auto-flow: row;
+      grid-auto-rows: 100%;
+      overflow: hidden auto;
+      scroll-snap-type: y mandatory;
+    }
+
+    // Indicatori nella colonna a sinistra
+    &__nav {
+      order: 0;
+      grid-column: 1;
+      grid-row: 1;
+      flex-direction: column;
+    }
+
+    &__controls {
+      flex-direction: column;
+    }
+
+    figure {
+      gap: clamp(#{$space-4}, 3vw, 40px);
+    }
+  }
+}
+
+.cs-quote {
+  margin: 24px 0 0;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--cs-label);
+}
+
+// Superficie Porcelain per il video verticale (Buddhify Guide):
+// piena colonna, 32px sopra e sotto, video centrato fino a 260px
+.cs-panel {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+  border-radius: $cs-radius;
+  background: var(--porcelain);
+
+  video {
+    display: block;
+    width: min(260px, 100%);
+    height: auto;
+    border-radius: 28px;
+    background: #ffffff;
+  }
+}
+
+// Didascalia editoriale
+.cs-note {
+  margin: 12px 0 0;
+  color: var(--cs-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  span {
+    display: block;
+  }
+}
+
+// ---------- Pulsanti a piena colonna ----------
+.cs-section--closing {
+  margin-top: clamp(56px, 8vw, 88px);
+}
+
+.cs-button {
+  display: grid;
+  place-items: center;
+  min-block-size: 68px;
+  padding: 18px 14px;
+  border-radius: $cs-radius;
+  background: var(--matcha);
+  color: var(--cherry);
+  font-family: $font-display;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--cherry);
+    text-decoration: none;
+  }
+
+  &--home {
+    background: var(--porcelain) $hero-gradient;
+  }
+
+  &__label {
+    transition: transform 260ms $cs-ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover .cs-button__label {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+:is(.about-footer, .case-study--editorial) .cs-button--home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    content: '';
+    background: $hero-gradient;
+    transform: rotate(180deg);
+    opacity: 0;
+  }
+
+  .cs-button__label {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 120ms $cs-ease;
+
+    &:active {
+      transform: scale(.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &::before {
+        transition: opacity 650ms $cs-ease;
+      }
+
+      .cs-button__label {
+        transition: transform 400ms $cs-ease;
+      }
+
+      &:hover::before {
+        opacity: 1;
+      }
+
+      &:hover .cs-button__label {
+        transform: scale(1.06);
+      }
+    }
+  }
+}
+
+// ---------- Footer ----------
+.cs-footer {
+  @include cs-col;
+  padding-block: clamp(44px, 5vw, 68px) 40px;
+  text-align: center;
+
+  .cs-button {
+    margin: 0 0 clamp(40px, 5vw, 64px);
+  }
+
+  --footer-credit-color: var(--cs-muted);
+  --footer-credit-size: 14px;
+}
+
+body.case-study--editorial {
+  font-family: $font-sans;
+
+  .cs-eyebrow,
+  .reflection-accordion summary {
+    font-family: $font-display;
+    font-weight: 600;
+  }
+
+  .cs-h2,
+  .cs-h3 {
+    font-weight: 600;
+  }
+
+  .cs-section > p:not(.cs-eyebrow),
+  .cs-lead {
+    line-height: 1.65;
+  }
+
+  .cs-note {
+    @include editorial-caption(var(--cs-heading));
+  }
+
+  .reflection-accordion__item {
+    background-color: var(--porcelain);
+    color: var(--cs-ink);
+
+    &[open] {
+      color: var(--cherry);
+    }
+  }
+
+  .reflection-accordion__group + .reflection-accordion__group {
+    margin-top: clamp(#{$space-3 * 2}, 5vw, #{$space-4 * 2});
+  }
+
+  .cs-footer {
+    padding-block-start: clamp(24px, 3vw, 32px);
+  }
+}
+
+.case-study--buddhify-redesign {
+  .cs-cover {
+    --cs-cover-background: #f7f3ee;
+  }
+
+  // Video «Un'offerta più chiara» (618 × 1334): il file ha un contorno scuro
+  // incorporato (3 colonne a sinistra, 1 a destra, 2 righe in basso) e
+  // frammenti di testo nelle prime 8 righe. Il riquadro ha le stesse misure
+  // e lo stesso raggio degli altri video; dentro, il video è posizionato in
+  // modo che quelle righe e colonne restino fuori. Contenuto centrato.
+  .cs-carousel__frame {
+    position: relative;
+    display: block;
+    width: min(100%, var(--cs-video-width));
+    aspect-ratio: 610 / 1322;
+    overflow: hidden;
+    border-radius: $cs-radius;
+
+    > video {
+      position: absolute;
+      top: calc(-8 / 1324 * 100%);
+      left: 50%;
+      width: auto;
+      max-width: none;
+      height: calc(1334 / 1324 * 100%);
+      aspect-ratio: 618 / 1334;
+      border-radius: 0;
+      background: none;
+      object-fit: fill;
+      transform: translateX(calc(-310 / 618 * 100%));
+    }
+  }
+
+  [aria-labelledby="iterazione"] .cs-media + .cs-media {
+    margin-block-start: 64px;
+  }
+}
+
+body.case-study--buddhify-guide {
+  .cs-cover {
+    --cs-cover-background: #faf8ff;
+  }
+
+  .cs-media__zoom {
+    display: block;
+    border-radius: $radius-s;
+    cursor: zoom-in;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
+// Gallerie di schermate a scorrimento orizzontale (Buddhify Guide, Stitch e Figma).
+// Schermate da 230px con 16px di spazio e angoli da 18px: nella colonna da
+// 760px se ne vedono tre intere e un margine della quarta. Scorrimento manuale
+// (trackpad, touch, tastiera) con scroll-snap; nessun autoplay né loop.
+// Sotto, nell'ordine: indicatori a pallini (uno per posizione raggiungibile,
+// con link alle immagini) e didascalia, entrambi centrati, a 16px.
+.cs-screen-gallery {
+  container-type: inline-size;
+  --screen-width: min(230px, 78%);
+  --screen-gap: 16px;
+  --dot-active: var(--cherry);
+  --dot-idle: var(--dusty-rose);
+  --dot-idle-hover: color-mix(in srgb, var(--dusty-rose), var(--cherry) 30%);
+  display: grid;
+  row-gap: $space-3;
+
+  @media (prefers-color-scheme: dark) {
+    --dot-active: var(--dusty-rose);
+    --dot-idle: color-mix(in srgb, var(--dusty-rose) 35%, transparent);
+    --dot-idle-hover: color-mix(in srgb, var(--dusty-rose) 60%, transparent);
+  }
+
+  &__items {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--screen-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > img {
+      flex: 0 0 auto;
+      display: block;
+      width: var(--screen-width);
+      // Anche una schermata già visibile deve raggiungere il bordo sinistro.
+      scroll-margin-inline-end: max(0px, 100cqw - 230px);
+      height: auto;
+      border-radius: $cs-radius;
+      scroll-snap-align: start;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cs-heading);
+      outline-offset: 4px;
+    }
+  }
+
+  // Indicatori: pallino 6 × 6px, attivo 22 × 6px, 8px di spazio visivo.
+  // Ogni link è alto 24px e largo quanto il pallino più 8px.
+  &__dots {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__dot {
+    display: grid;
+    place-items: center;
+    height: 24px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+
+    &::before {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--dot-idle);
+      content: '';
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::before { background-color: var(--dot-idle-hover); }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cs-heading);
+      outline-offset: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition:
+          width 350ms $ease-out,
+          background-color 350ms $ease-out;
+      }
+    }
+  }
+
+  // Didascalia centrata, a 16px dagli indicatori (row-gap)
+  body.case-study--editorial & > .cs-note {
+    margin-block-start: 0;
+  }
+}
+
+// Cinque schermate da 230px con 16px fra loro. Quando ne entrano
+// due o tre per intero, gli ultimi link porterebbero allo stesso punto.
+@container (min-width: 476px) {
+  .cs-screen-gallery__dot:nth-child(5) { display: none; }
+}
+@container (min-width: 722px) {
+  .cs-screen-gallery__dot:nth-child(4) { display: none; }
+}
+
+.cs-carousel__track, .cs-screen-gallery__items {
+  @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+}
+
+@mixin active-screen {
+  width: 22px;
+  background-color: var(--dot-active);
+}
+@mixin active-video {
+  color: var(--cs-heading);
+  background-color: currentColor;
+}
+
+// Le animazioni costanti selezionano il pallino più vicino senza movimento.
+// Ogni galleria usa il proprio scorrimento, anche dopo uno swipe.
+@supports (timeline-scope: --slides) and (animation-range: 0% 100%) {
+  @keyframes active-screen { from, to { @include active-screen; } }
+  @keyframes active-video { from, to { @include active-video; } }
+
+  .cs-screen-gallery, .cs-carousel { timeline-scope: --slides; }
+  .cs-screen-gallery__items, .cs-carousel__track { scroll-timeline: --slides x; }
+  @media (min-width: $cs-carousel-vertical) {
+    .cs-carousel__track { scroll-timeline-axis: y; }
+  }
+
+  .cs-carousel__controls a::before {
+    animation: active-video auto linear;
+    animation-timeline: --slides;
+  }
+  .cs-screen-gallery__dot::before {
+    animation: active-screen auto linear;
+    animation-timeline: --slides;
+  }
+
+  // Il primo e l'ultimo intervallo includono gli estremi della corsa.
+  @for $i from 1 through 4 {
+    .cs-carousel__controls a:nth-child(#{$i})::before {
+      animation-range: #{($i - 1.5) * 33.333333%} #{($i - .5) * 33.333333%};
+    }
+  }
+
+  // L'ultima schermata si ferma a fine corsa anche se il passo è incompleto.
+  .cs-screen-gallery__dots { --step: calc(min(230px, 78cqw) + 16px); }
+  @for $i from 1 through 5 {
+    .cs-screen-gallery__dot:nth-child(#{$i})::before {
+      animation-range-start: min(calc(#{$i - 1.5} * var(--step)), calc(50% + #{$i - 2} * var(--step) / 2));
+      animation-range-end: min(calc(#{$i - .5} * var(--step)), calc(50% + #{$i - 1} * var(--step) / 2));
+    }
+  }
+  .cs-screen-gallery__dot:last-child::before { animation-range-end: 101%; }
+  @container (min-width: 476px) {
+    .cs-screen-gallery__dot:nth-child(4)::before { animation-range-end: 101%; }
+  }
+  @container (min-width: 722px) {
+    .cs-screen-gallery__dot:nth-child(3)::before { animation-range-end: 101%; }
+  }
+}
+@supports not ((timeline-scope: --slides) and (animation-range: 0% 100%)) {
+  // Nei browser senza timeline si evidenzia la destinazione dell'ancora.
+  .cs-screen-gallery:not(:has(img:target)) .cs-screen-gallery__dot:first-child::before { @include active-screen; }
+  .cs-carousel:not(:has(li:target)) .cs-carousel__controls a:first-child::before { @include active-video; }
+  @for $i from 1 through 5 {
+    .cs-screen-gallery:has(img:nth-child(#{$i}):target) .cs-screen-gallery__dot:nth-child(#{$i})::before { @include active-screen; }
+    @if $i <= 4 {
+      .cs-carousel:has(li:nth-child(#{$i}):target) .cs-carousel__controls a:nth-child(#{$i})::before { @include active-video; }
+    }
+  }
+}
+
+.cs-button--prototype {
+  --cs-default-offset: 0%;
+  --cs-hover-offset: -100%;
+
+  .cs-button__swap {
+    display: grid;
+    width: 100%;
+    overflow: hidden;
+
+    > span {
+      display: grid;
+      grid-area: 1 / 1;
+      place-items: center;
+    }
+
+    > :first-child {
+      transform: translateY(var(--cs-default-offset));
+    }
+
+    > :last-child {
+      transform: translateY(var(--cs-hover-offset));
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --cs-default-offset: 100%;
+      --cs-hover-offset: 0%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 120ms $cs-ease;
+
+    .cs-button__swap > span {
+      transition: transform 450ms $cs-ease;
+    }
+
+    &:active {
+      transform: scale(.98);
+    }
+  }
+}

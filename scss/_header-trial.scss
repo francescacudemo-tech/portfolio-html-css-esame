@@ -1,0 +1,55 @@
+@use 'variables' as *;
+
+// Margini della griglia per il pannello e il cambio lingua su mobile.
+@mixin layout {
+  .about-page { --nav-width: var(--about-container-width); }
+  .case-study { --nav-width: var(--cs-column-width); }
+  .home {
+    --nav-width: calc(100% - 2 * #{$home-gap});
+    @media (min-width: $bp-home) and (max-height: $bp-home-height - 1px) {
+      --nav-width: calc(640px - 2 * #{$home-gap});
+    }
+  }
+
+  body {
+    --menu-button-width: 72px;
+    --nav-edge: max(calc((100% - var(--nav-width)) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  .mini-bento {
+    width: calc(100% - 2 * var(--nav-edge));
+    margin-inline: auto;
+  }
+
+  .mini-bento__viewport {
+    --menu-edge: var(--nav-edge);
+  }
+
+  // Sulle griglie più strette lascia spazio al progetto attivo e al pallino.
+  @media (min-width: 311px) and (max-width: 374px) {
+    .mini-bento__panel { padding-inline: 8px; }
+    .mini-bento__projects { padding-inline: 8px; }
+  }
+
+  .home {
+    --portfolio-nav-top: max(12px, env(safe-area-inset-top) + 10px);
+
+    @media #{$home-bento} {
+      --portfolio-nav-top: max(24px, env(safe-area-inset-top) + 10px);
+      --home-header-height: calc(var(--portfolio-nav-top) + 44px);
+
+      .mini-bento {
+        position: sticky;
+        min-height: var(--home-header-height);
+        background: var(--home-bg);
+
+        &:not(:has(:popover-open)) { display: block; }
+      }
+
+      .home-grid {
+        height: calc(100vh - var(--home-header-height));
+        height: calc(100dvh - var(--home-header-height));
+      }
+    }
+  }
+}

@@ -1,0 +1,231 @@
+// ============================================================
+// Base: tema (custom properties), reset leggero, tipografia
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// I token Sass diventano variabili CSS: così il tema scuro
+// cambia solo i valori, senza riscrivere i componenti.
+:root {
+  // Palette ufficiale
+  --cherry: #{$cherry};
+  --iris: #{$iris};
+  --porcelain: #{$porcelain};
+  --matcha: #{$matcha};
+  --dusty-rose: #{$dusty-rose};
+
+  --canvas: #{$c-canvas};
+  --bg-glass: #{$c-bg-glass};
+  --surface: #{$c-surface};
+  --text: #{$c-text};
+  --muted: #{$c-muted};
+  --line: #{$c-line};
+  --accent: #{$c-accent};
+  --accent-ink: #{$c-accent-ink};
+  --accent-soft: #{$c-accent-soft};
+  --warm: #{$c-warm};
+  --warm-soft: #{$c-warm-soft};
+  --sage: #{$c-sage};
+  --sage-soft: #{$c-sage-soft};
+  --sage-ink: #{$c-sage-ink};
+  --shadow: #{$c-shadow};
+  --pill: #{$c-pill};
+  color-scheme: light dark;
+
+  // Modalità scura automatica: segue le impostazioni del dispositivo
+  @media (prefers-color-scheme: dark) {
+    --canvas: #{$d-canvas};
+    --bg-glass: #{$d-bg-glass};
+    --surface: #{$d-surface};
+    --text: #{$d-text};
+    --muted: #{$d-muted};
+    --line: #{$d-line};
+    --accent: #{$d-accent};
+    --accent-ink: #{$d-accent-ink};
+    --accent-soft: #{$d-accent-soft};
+    --warm-soft: #{$d-warm-soft};
+    --sage-soft: #{$d-sage-soft};
+    --sage-ink: #{$d-sage-ink};
+    --shadow: #{$d-shadow};
+    --pill: #{$d-pill};
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-sans;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0;
+}
+
+// Parola in corsivo serif: il "dettaglio" tipografico del sito
+.serif {
+  font-family: $font-serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.serif--inherit {
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 6px;
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+// Accessibilità
+.skip-link {
+  position: absolute;
+  left: $space-3;
+  top: -4rem;
+  z-index: 2000;
+  padding: $space-2 $space-3;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: $radius-s;
+
+  &:focus {
+    top: $space-3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+// Contenitore: sostituisce quello di Bootstrap con la larghezza del sito
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $space-3;
+  padding-right: $space-3;
+
+  @media (min-width: $bp-md) {
+    padding-left: $space-4;
+    padding-right: $space-4;
+  }
+}
+
+// Sezioni
+.section {
+  padding: $space-6 0 0;
+
+  @media (min-width: $bp-md) {
+    padding-top: 5rem;
+  }
+}
+
+.section--first {
+  padding-top: $space-3;
+}
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-3;
+  max-width: 40rem;
+  margin-bottom: $space-4;
+}
+
+.section__lead {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+// Etichetta "domanda": il filo conduttore del sito
+.eyebrow {
+  @include pill;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+
+  &::before {
+    content: '?';
+    @include flex-center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}

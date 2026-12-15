@@ -1,0 +1,102 @@
+// ============================================================
+// Case study MeditActive: solo le differenze rispetto ai
+// componenti condivisi di _case-study.scss (case-study--editorial).
+//
+//  - Concept: costruzione del logo e logo completo affiancati come
+//    due figure indipendenti, colonne 400 + 32 + 328 = 760px dentro
+//    la griglia editoriale (su tablet si riducono in proporzione).
+//    Immagini centrate in verticale, didascalie allineate alla stessa
+//    altezza (subgrid) e a 16px dall'area delle immagini.
+//    Sotto i 600px le due figure vanno una sotto l'altra.
+//    Logo completo e tipografia hanno il fondo trasparente: nel tema
+//    scuro <picture> carica la variante con testo Porcelain (*-dark.png),
+//    con il viola del simbolo invariato. Nessun riquadro né filtro.
+//  - Sistema visivo: sottotitoli Logo, Palette e Tipografia in
+//    Syne cherry 24px, separati di 56px dalla sottosezione prima
+//  - Varianti del logo: due immagini dello stesso gruppo a 24px
+//  - Applicazioni: mockup social a 672px (88% della griglia), centrati
+// Le immagini restano width: 100% e height: auto (da .cs-media).
+// ============================================================
+@use 'variables' as *;
+
+$meditactive-pair-stack: 599px;
+
+.case-study--meditactive {
+  // <picture> per le varianti chiara/scura: un solo blocco impaginato
+  // (con display: contents il <source> finirebbe nella griglia)
+  .cs-media > picture {
+    display: block;
+
+    > img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  // ---------- Concept: due figure affiancate ----------
+  .cs-figure-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 400fr) minmax(0, 328fr);
+    grid-template-rows: auto auto;
+    gap: $space-3 32px;              // 16px immagini → didascalie, 32px tra le colonne
+    margin-block-start: 24px;
+
+    > .cs-media {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;   // didascalie sulla stessa riga
+      margin: 0;
+
+      > img,
+      > picture {
+        align-self: center;
+      }
+
+      > .cs-note {
+        margin-block-start: 0;       // la distanza la dà il gap della griglia
+      }
+    }
+
+    @media (max-width: $meditactive-pair-stack) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: 40px;
+
+      > .cs-media {
+        display: block;
+        grid-row: auto;
+
+        > .cs-note {
+          margin-block-start: $space-3;
+        }
+      }
+    }
+  }
+
+  // Tavola di costruzione: fondo bianco sotto i bordi trasparenti, in
+  // entrambi i temi, con l'angolo da 18px delle altre immagini
+  .cs-figure-pair > .cs-media:first-child > img {
+    background-color: #ffffff;
+  }
+
+  // ---------- Sistema visivo ----------
+  // Sottotitoli: stessa gerarchia per le tre sottosezioni
+  .cs-h3--subsection {
+    margin: 56px 0 12px;
+    color: var(--cs-heading);
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  // Seconda immagine delle varianti: stesso gruppo, più vicina
+  .cs-media--grouped {
+    margin-block-start: 24px;
+  }
+
+  // ---------- Applicazioni ----------
+  .cs-media--social {
+    max-width: 672px;
+    margin-inline: auto;
+  }
+}
