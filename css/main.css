@@ -4078,16 +4078,40 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   outline-offset: 2px;
 }
 
-.home-privacy {
-  --footer-credit-color: var(--muted);
-  --footer-credit-size: 14px;
-  padding-bottom: 1rem;
+.home {
+  --privacy-padding: 12px;
+  --privacy-link-height: 24px;
+}
+.home .home-grid {
+  padding-bottom: 0;
 }
 @media (min-width: 810px) and (min-height: 640px) {
-  .home-privacy {
-    position: relative;
-    margin-top: -24px;
-    padding-bottom: 0;
-    line-height: 1;
+  .home .home-grid {
+    --footer-height: calc(2 * var(--privacy-padding) + var(--privacy-link-height));
+    max-height: calc(100vh - var(--nav-height) - var(--footer-height));
+    max-height: calc(100dvh - var(--nav-height) - var(--footer-height));
   }
+}
+
+.home-privacy {
+  --footer-credit-color: #606064;
+  --footer-credit-size: 12px;
+  display: flex;
+  justify-content: center;
+  padding-block: var(--privacy-padding);
+}
+@media (prefers-color-scheme: dark) {
+  .home-privacy {
+    --footer-credit-color: #b8b8bf;
+  }
+}
+.home-privacy .privacy-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--privacy-link-height);
+  padding-inline: 8px;
+  text-decoration: none;
+}
+.home-privacy .privacy-link:hover, .home-privacy .privacy-link:focus-visible {
+  text-decoration: underline;
 }

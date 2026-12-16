@@ -23,16 +23,41 @@
   &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 
-.home-privacy {
-  --footer-credit-color: var(--muted);
-  --footer-credit-size: 14px;
-  padding-bottom: $space-3;
+// Il footer occupa una riga propria, anche nella griglia a schermo intero.
+.home {
+  --privacy-padding: 12px;
+  --privacy-link-height: 24px;
 
-  @media #{$home-bento} {
-    // Allinea il link al margine inferiore senza ridimensionare le card.
-    position: relative;
-    margin-top: -$home-gap;
+  .home-grid {
     padding-bottom: 0;
-    line-height: 1;
+
+    @media #{$home-bento} {
+      --footer-height: calc(2 * var(--privacy-padding) + var(--privacy-link-height));
+      max-height: calc(100vh - var(--nav-height) - var(--footer-height));
+      max-height: calc(100dvh - var(--nav-height) - var(--footer-height));
+    }
+  }
+}
+
+.home-privacy {
+  --footer-credit-color: #606064;
+  --footer-credit-size: 12px;
+  display: flex;
+  justify-content: center;
+  padding-block: var(--privacy-padding);
+
+  @media (prefers-color-scheme: dark) {
+    --footer-credit-color: #b8b8bf;
+  }
+
+  .privacy-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--privacy-link-height);
+    padding-inline: 8px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible { text-decoration: underline; }
   }
 }
