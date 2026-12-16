@@ -1,8 +1,9 @@
 @use 'variables' as *;
 
-// Prova mobile. Il contenuto scorre sopra la zona del pulsante fisso.
+// Smartphone e tablet verticali. Il contenuto scorre sopra la zona del pulsante fisso.
 @mixin layout {
   @media screen and (max-width: $bp-md - 1px),
+         screen and (orientation: portrait) and (max-width: $bp-xl - 1px),
          screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
     html {
       --trigger-bottom: calc(24px + env(safe-area-inset-bottom));
